@@ -1,28 +1,22 @@
-# Retail Sales, Customer Segmentation & Promotion Performance Analytics
+# Retail Analytics: Customer Retention & Promotion Strategy
 
-**[Open the interactive Tableau dashboard ↗](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)** · [Download the workbook](tableau/Retail_Analytics.twbx) · [View the SQL](sql)
+**[Open the interactive Tableau dashboard ↗](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)** · [Download the workbook](tableau/Retail_Analytics.twbx) · [View the SQL](sql) · [Executive brief](reports/executive_summary.md)
 
-## Executive Summary
+**DuckDB SQL · Python · Tableau · Parquet** · Where should a grocery retailer spend its next retention and merchandising budget?
 
-Where should a grocery retailer invest its next retention and merchandising budget? This analysis follows **2,469 households** through **155,848 baskets**, **1,469,307 purchase lines** and **20,940,529 promotion records** in 2017. Observed retailer revenue totaled **$4,596,039.58**.
+The 2017 panel covers **2,469 households**, **155,848 baskets**, **1,469,307 purchase lines** and **20,940,529 promotion records**. Retailer revenue totaled **$4,596,039.58**.
 
-- **Protect valuable relationships.** September Champions accounted for 24.1% of eligible households and 51.6% of their Q4 revenue.
-- **Reconsider blanket coupons.** 172 of 177 households flagged At Risk returned in Q4. Test reminders before subsidizing a return.
-- **Test complementary placement.** Pasta sauce and dry pasta appeared together in 3,528 baskets, 10.89 times the joint frequency expected under independence.
-- **Verify the value of display space.** Across 10,950 matched product–store pairs, adding a display to a mailer was associated with 0.078 more units per selling week (95% CI 0.045–0.112).
+- **Separate value from inactivity.** At 20% capacity, past spend captured **50.63%** of revenue over the next 90 days. The longest-absent fifth had **23.11%** inactivity. [Backtest](reports/targeting.md)
+- **Rebuild audiences before launch.** **51.74%** of qualified assignments had a different 90-day pre-campaign label than at year end. [Campaign audit](reports/campaign_targeting.md)
+- **Pilot displays selectively.** The matched difference was **+0.078 units per selling week**. High-volume items influence the estimate. [Robustness checks](reports/promotion_robustness.md)
 
-**DuckDB SQL · Python · Tableau · Parquet · Plotly · Jupyter · pytest**  
-[Management brief](reports/executive_summary.md) · [Proposed experiments](reports/business_recommendations.md) · [Statistical analysis](reports/display_study.md)
+[![Open Sales Overview in Tableau to explore monthly revenue, categories, brands and loyalty pricing](tableau/screenshots/SalesOverview.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 ## Interactive Tableau Dashboards
 
 Click a preview to open its live dashboard. Select a mark to filter related charts, then click it again to clear the selection.
 
 [Sales Overview](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Customer Insights](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Promotion Performance](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Interaction guide](tableau/README.md)
-
-### Sales Overview
-
-[![Open Sales Overview in Tableau to explore monthly revenue, categories, brands and loyalty pricing](tableau/screenshots/SalesOverview.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 ## Key Business Findings
 
@@ -97,7 +91,7 @@ Among campaigns contained within 2017, 371 of 1,490 distinct Type A participants
 
 ## Business Recommendations
 
-Prioritize a Champion reminder holdout, a pantry adjacency trial and a randomized display test. The [decision register](reports/business_recommendations.md) defines target groups, metrics, risks and guardrails.
+Start with [randomized reminders and a store display pilot](reports/experiment_design.md). Review [break-even requirements](reports/promotion_economics.md) before allocating funds. The [decision register](reports/business_recommendations.md) defines target groups, metrics, risks and guardrails.
 
 ## Limitations
 
@@ -121,7 +115,7 @@ make all
 make test
 ```
 
-The first run downloads pinned files. Verified files are reused. Local CSVs live under data/exports. Run `make screenshots` with Google Chrome installed to refresh the offline Plotly previews. The README images are high-resolution renders of the published Tableau views. CI runs publication checks without source data. Full integration tests require the local database.
+The first run downloads pinned files. Verified files are reused. Local CSVs live under data/exports. Run `make screenshots` with Google Chrome installed to refresh the offline Plotly previews. The README images are high-resolution renders of the published Tableau views. Run `make advanced` after preparation to refresh SQL, backtests, scenarios and sensitivity analyses. CI runs artificial panels and publication checks. See the [audit](docs/analytical_audit.md) and [results manifest](reports/metrics.json). Full integration tests require the local database.
 
 ## Data Sources
 

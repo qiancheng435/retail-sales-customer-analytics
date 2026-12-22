@@ -1,0 +1,21 @@
+# Analytical audit | 2017 retail panel
+
+Baseline `bf8d18f` ran in an isolated archive with the pinned raw inputs. All 35 original tests passed. All 27 original CSV exports reconciled after sorting rows and comparing numeric values within floating-point tolerance. Revenue remained $4,596,039.58 across 155,848 baskets and 2,469 households. Scope covered SQL 01–08, ingestion, runners, notebook generation and four executed notebooks, visualization and publication scripts, reports, README, Tableau package and documentation, tests and Actions.
+
+| Severity | File and operation | Decision risk | Correction and validation | Status |
+|---|---|---|---|---|
+| High | sql/06_campaigns.sql joins annual RFM to invitations. sql/07_promotions.sql uses the same labels. | Later activity could influence a supposed launch audience. | Keep both descriptive. SQL 09 scores only dates before each launch. Left joins retain sparse histories. Mutate purchases at and after launch in test_temporal_integrity.py. | Fixed for targeting |
+| High | sql/04_customers.sql validation uses any Q4 purchase | At Risk can be misread as prospective loss. Q4 spans 92 days. | SQL 10 keeps all prior buyers for separate 30, 60 and 90 day horizons and conditions percentage declines on positive bases. Validate ordered outcomes and snapshot counts. | Fixed |
+| Medium | sql/05_retention.sql lag by basket | Same-day gaps can produce zero cadence denominators. | Preserve basket gaps for activity. Collapse dates before personalized gaps, test same-day baskets and fall back for sparse profiles. | Fixed |
+| High | sql/07_promotions.sql matched selling weeks | No inventory frame, nonrandom display and sparse matches preclude a rollout forecast. | Keep unknowns separate. Reconcile by month, category and store. Independent placement join on product, store and week reproduced 10,950 pairs and +0.078264 units. Compare within-pair calendar controls and restrictions. | Bounded, residual selection remains |
+| Medium | src/generate_report.py used 111 in the p-value and fact rows for the source check | Changed clusters could invalidate inference and inflated joins could be missed. | Derive degrees of freedom from both cluster counts. Read source revenue directly from transactions. Test paired estimates and financial totals. | Fixed |
+| Medium | sql/03_sales.sql December dollar changes and sql/08_diagnostics.sql growth | Missing December 25 can distort comparisons. | Label raw differences separately. Keep complete April and May for contribution. Check week 53 exclusion in sensitivity runs. | Disclosed |
+| Medium | src/generate_report.py uniform four-decimal output, README and narrative constants | Rates looked like counts and edited claims could drift. | Format at generation, check selected published metrics against metrics.json and preserve numeric exports. Legacy QA notes and Tableau headers remain specific to the pinned release. Reaudit before changing inputs. | Partially automated |
+| Medium | tests/test_project.py and tests.yml | Existing artificial cohort and pair tests omitted temporal leakage, ranking ties and investment math. | Run synthetic SQL, targeting, within transformation and scenario tests in CI. Full reconciliation needs local data. | Fixed |
+
+## Checks that did not require a metric change
+
+- SQL 01–02 retain transaction detail, round retailer sales once and never subtract recorded discounts twice. Out-of-pocket is a separate proxy. Basket IDs agree with household, timestamp and store signatures. Unmapped products remain in revenue.
+- Campaign pool membership uses a semi join. Deduplicated assignments retain 6,589 invitations, 792 redeeming assignments and 2,102 in-window events. Type-level distinct reach differs from pooled assignments. Calendar containment cannot guarantee daily observation.
+- September RFM already used a historical cutoff. Annual profiles, cohort censoring and Q4 validation remain intact. Three historical evaluations share shoppers. The final period was previously reported and cannot serve as a pristine prospective trial.
+- Tableau uses aggregates with fixed annual headers. September and December labels compare independently scored populations. No workbook rewrite was necessary. The older offline HTML and notebooks remain descriptive. The new decision tables come from SQL 09–10 and the Python analysis modules.
