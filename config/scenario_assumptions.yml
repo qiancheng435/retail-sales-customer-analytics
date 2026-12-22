@@ -1,0 +1,5 @@
+{
+  "Conservative": {"households":10000,"contact":0.18,"redemption":0.20,"retailer_coupon":2,"margin":0.20,"basket":24,"fixed":2000},
+  "Base": {"households":10000,"contact":0.12,"redemption":0.15,"retailer_coupon":2,"margin":0.30,"basket":30,"fixed":1500},
+  "Optimistic": {"households":10000,"contact":0.08,"redemption":0.10,"retailer_coupon":2,"margin":0.40,"basket":36,"fixed":1000}
+}

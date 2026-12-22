@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install pytest duckdb
+      - run: pip install pytest duckdb pandas numpy
       - run: make test

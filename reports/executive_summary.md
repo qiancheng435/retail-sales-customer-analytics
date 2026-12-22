@@ -1,11 +1,12 @@
-# Retail decisions | 2017
+# Retail investment decisions | 2017 panel
 
-The panel recorded $4,596,039.58 across 155,848 baskets from 2,469 households. For the next planning cycle, prioritize retaining high-value shoppers and test promotions against a holdout.
+Where should CRM use limited contacts, and should stores give mailer products extra space? The panel recorded $4,596,039.58 from 2,469 households. No treatment was randomized.
 
-- **Operations.** Complete weeks ranged from $77,688.26 in week 26 to $113,192.87 in week 52. Check holiday replenishment against availability before using the peak for staffing.
-- **CRM.** September Champions generated 51.64% of Q4 sales among households seen by September. Even 172 of 177 At Risk households returned. Track spend and visit cadence alongside return.
-- **Merchandising.** Pasta appeared in 54.66% of pasta sauce baskets. Compare adjacent displays with current placement using category margin as a guardrail.
-- **Marketing.** Campaign 18 reached 1,133 households and 214 redeemed. Test eligibility and offer content separately. Redemption alone cannot establish lift.
-- **Space planning.** The [paired estimate](display_study.md) supports testing a display alongside mailer advertising. Missing exposure and zero-sale opportunities prevent a chain-wide forecast.
+| Decision | Evidence | Risk and next step |
+|---|---|---|
+| Use historical spend to prioritize service | At 489 of 2,446 slots on September 30, spend captured 50.63% of subsequent 90-day revenue versus 46.56% for RFM. Across March and June it captured 50.57% and 51.62%. | Consistent historical ranking. Many shoppers would buy anyway. Hold out usual care. |
+| Use long absence to screen for reminders | 23.11% of the longest-absent fifth went 90 days without a purchase versus 21.06% for personalized cadence and 6.01% overall. Even 172 of 177 September At Risk households returned during the full 92-day Q4. | Moderate evidence for screening. June rankings differed. Most flagged households return, so measure incremental contribution before offering coupons. |
+| Recreate audiences at launch | In complete campaigns, 2,717 of 5,251 eligible assignments (51.74%) changed label between a 90-day snapshot and annual RFM. | Strong evidence of label instability. Window length and timing both change. Freeze eligibility and randomize within audience. |
+| Test display space on a fixed assortment | Across 10,950 pairs the difference was +0.078 units per selling week. With pair and week controls it was +0.086, falling to +0.048 in a sample excluding the highest-volume products. | Observational evidence only. Include unsold opportunities and displaced margin in the pilot. |
 
-See the [decision register](business_recommendations.md) for proposed experiments and risks.
+[Targeting](targeting.md) · [Campaigns](campaign_targeting.md) · [Placement](promotion_robustness.md) · [Test protocols](experiment_design.md) · [Illustrative economics](promotion_economics.md)

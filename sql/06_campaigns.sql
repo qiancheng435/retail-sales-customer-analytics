@@ -7,7 +7,7 @@ semi join bridge_coupon_product using(campaign_id,coupon_upc)
 where redemption_date between start_date and end_date group by all)
 select *,start_date>=date '2017-01-01' and end_date<=date '2017-12-31' complete
 from bridge_household_campaign join dim_campaign using(campaign_id)
-join rfm using(household_id) left join valid using(household_id,campaign_id);
+left join rfm using(household_id) left join valid using(household_id,campaign_id);
 create or replace macro response(k) as table
 select k,complete,count(*) invitations,count(distinct household_id) reach,
 count(distinct household_id) filter(events>0) redeemers,redeemers/reach rate,

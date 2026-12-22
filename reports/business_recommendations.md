@@ -1,5 +1,7 @@
 # Decisions for the next test cycle
 
+These original proposals form a backlog. Use the [updated decision brief](executive_summary.md) for prioritization and the [powered protocols](experiment_design.md) for enrollment decisions. The Champion service pilot and the long-absence reminder trial address different populations.
+
 Judgments below are qualitative. Impact depends on customer substitution, costs and execution.
 
 | Priority | Question | Value | Effort | Evidence for association | Risk |

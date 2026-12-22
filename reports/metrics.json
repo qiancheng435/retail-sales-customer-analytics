@@ -1,0 +1,128 @@
+[
+  {
+    "metric": "sales",
+    "value": 4596039.58,
+    "source": "sql/03_sales.sql \u00b7 kpi",
+    "period": "2017-01-01 to 2017-12-31",
+    "definition": "Retailer revenue in USD"
+  },
+  {
+    "metric": "trips",
+    "value": 155848.0,
+    "source": "sql/03_sales.sql \u00b7 kpi",
+    "period": "2017-01-01 to 2017-12-31",
+    "definition": "Distinct baskets"
+  },
+  {
+    "metric": "households",
+    "value": 2469.0,
+    "source": "sql/03_sales.sql \u00b7 kpi",
+    "period": "2017-01-01 to 2017-12-31",
+    "definition": "Purchasing households"
+  },
+  {
+    "metric": "Value_Monetary_capture",
+    "value": 0.5062804692007419,
+    "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
+    "period": "2017-10-01 to 2017-12-29",
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+  },
+  {
+    "metric": "Value_RFM_capture",
+    "value": 0.46555968363397426,
+    "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
+    "period": "2017-10-01 to 2017-12-29",
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+  },
+  {
+    "metric": "Inactive_Recency_precision",
+    "value": 0.2310838445807771,
+    "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
+    "period": "2017-10-01 to 2017-12-29",
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+  },
+  {
+    "metric": "Inactive_Cadence_precision",
+    "value": 0.21063394683026584,
+    "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
+    "period": "2017-10-01 to 2017-12-29",
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+  },
+  {
+    "metric": "Inactive_RFM_precision",
+    "value": 0.2167689161554192,
+    "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
+    "period": "2017-10-01 to 2017-12-29",
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+  },
+  {
+    "metric": "reclassification",
+    "value": 0.5174252523328889,
+    "source": "sql/09_campaign_snapshots.sql \u00b7 campaign_windows",
+    "period": "2017 calendar-contained campaigns",
+    "definition": "Label differs from annual among eligible 90-day assignments"
+  },
+  {
+    "metric": "Raw",
+    "value": 0.07370165587035077,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Matched",
+    "value": 0.07826410310492544,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Pair + week FE",
+    "value": 0.08631438751023043,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Positive FE",
+    "value": 0.0863957097672114,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Price + deal FE",
+    "value": 0.06013324646700493,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Two each FE",
+    "value": 0.146178798911265,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Full weeks FE",
+    "value": 0.08658618436685074,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201352",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Before W47 FE",
+    "value": 0.07626034742745522,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201346",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  },
+  {
+    "metric": "Trim volume FE",
+    "value": 0.04761800563765996,
+    "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
+    "period": "2017 weeks 2\u201353",
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+  }
+]
