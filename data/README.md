@@ -1,0 +1,5 @@
+# Data provenance
+
+Retrieved 2026-12-22 UTC from [completejourney 1.1.1](https://github.com/bradleyboehmke/completejourney/tree/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data) by Bradley Boehmke, based on the 84.51° Complete Journey study. The upstream [DESCRIPTION](https://github.com/bradleyboehmke/completejourney/blob/5b5d06192b9856edd04e4d405787af2f2e4a1fef/DESCRIPTION) declares CC0 for the package. No additional data redistribution grant is assumed. This repository publishes aggregate analysis only. Users should review applicable source terms before reuse. MIT covers original code only. Plotly.js retains its own embedded license.
+
+[SHA-256 manifest](SHA256SUMS) pins both full RDS files and six RDA files. Download retries failed requests and checks every cached file. [Observed sizes and schemas](../docs/data_quality_report.md) document the snapshot. Local raw files, compressed Parquet, DuckDB and export CSVs are ignored. Never publish household-level tables. Source week numbers and New York wall time are preserved.

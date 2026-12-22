@@ -1,0 +1,10 @@
+.venv/
+data/raw/
+data/processed/
+data/exports/
+*.duckdb*
+__pycache__/
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/
+.env*
