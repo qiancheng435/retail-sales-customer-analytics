@@ -28,6 +28,17 @@ sum(rev)::double as "Revenue",count(*)::double as "Lines" from a group by all"""
     "Offers": """select campaign_type as "Type",'#'||lpad(campaign_id,2,'0') as "Campaign",reach::double as "Reach",redemptions::double as "Events",rate*100 as "Rate" from performance where complete""",
     "Placement": """select exposure_group as "Placement",per_cell::double as "Dollars" from exposure""",
     "Cohorts": """select lpad(cohort::varchar,2,'0') as "Cohort",lpad(age_months::varchar,2,'0') as "Age",rate*100 as "Active" from retention""",
+    "Targeting": """with t as (select * from 'reports/strategies.csv'
+          where cutoff=date '2017-09-30' and capacity=20)
+        select v.strategy as "Strategy",100*v.capture as "Capture",
+        100*v.precision as "Precision",100*i.inactivity as "Inactive",100*i.recall as "Recall"
+        from t v join t i using(strategy) where v.goal='Value' and i.goal='Inactive'""",
+    "Launch": """select pre_segment as "Audience",sum(assigned)::double as "Assigned",
+        sum(redeemers)::double as "Redeemers",100*sum(redeemers)/sum(assigned) as "Response",
+        100*sum(changed)/nullif(sum(qualified),0) as "Changed"
+        from 'reports/campaign_segments.csv' where complete and lookback='90d' group by 1""",
+    "Sensitivity": """select model as "Model",estimate as "Difference",pairs::double as "Pairs",
+        lower as "Low",upper as "High" from 'reports/specifications.csv'""",
 }
 root = E.Element(
     "workbook",
@@ -284,6 +295,89 @@ pages = [
             ),
         ],
     ),
+    (
+        "Targeting",
+        "04    TARGETING    /    Sep 30     •     489 of 2,446 households     •     Next 90 days",
+        "Select a rule to compare two separate lists at 20% capacity. Top row targets value. Bottom row targets inactivity.",
+        [
+            (
+                "Revenue captured  /  % of future sales",
+                "Targeting",
+                "Strategy",
+                "Capture",
+            ),
+            (
+                "Value precision  /  % selected in future top fifth",
+                "Targeting",
+                "Strategy",
+                "Precision",
+            ),
+            (
+                "Inactivity precision  /  % selected with no trip",
+                "Targeting",
+                "Strategy",
+                "Inactive",
+            ),
+            (
+                "Inactivity recall  /  % of all nonbuyers reached",
+                "Targeting",
+                "Strategy",
+                "Recall",
+            ),
+        ],
+    ),
+    (
+        "Campaign Audiences",
+        "05    PRE-LAUNCH RFM    /    90-day history     •     5,657 assignments     •     19 campaigns",
+        "Select a launch segment. Each household counts once per campaign. Annual comparison excludes 406 sparse histories.",
+        [
+            ("Assigned  /  household–campaign pairs", "Launch", "Audience", "Assigned"),
+            (
+                "Redeemed  /  pairs with at least one redemption",
+                "Launch",
+                "Audience",
+                "Redeemers",
+            ),
+            (
+                "Response  /  % of assignments redeemed",
+                "Launch",
+                "Audience",
+                "Response",
+            ),
+            (
+                "Label changed  /  % eligible vs year-end RFM",
+                "Launch",
+                "Audience",
+                "Changed",
+            ),
+        ],
+    ),
+    (
+        "Display Study",
+        "06    DISPLAY STUDY    /    Display + mailer vs mailer only     •     Selling weeks",
+        "Select a model to inspect its 95% interval and sample. FE = fixed effects. Weights and samples vary. No causal claim.",
+        [
+            (
+                "Unit difference  /  units per selling week",
+                "Sensitivity",
+                "Model",
+                "Difference",
+            ),
+            ("Sample size  /  product–store pairs", "Sensitivity", "Model", "Pairs"),
+            (
+                "Lower 95% limit  /  units per selling week",
+                "Sensitivity",
+                "Model",
+                "Low",
+            ),
+            (
+                "Upper 95% limit  /  units per selling week",
+                "Sensitivity",
+                "Model",
+                "High",
+            ),
+        ],
+    ),
 ]
 with TemporaryDirectory() as tmp, ZipFile(
     "tableau/Retail_Analytics.twbx", "w", ZIP_DEFLATED
@@ -337,6 +431,37 @@ with TemporaryDirectory() as tmp, ZipFile(
             "#405971",
             "#edf3f7",
         )
+    # Expose dashboards only in the published tab strip.
+    for ws in sheets:
+        add(
+            windows,
+            "window",
+            name=ws.get("name"),
+            hidden="true",
+            **{"class": "worksheet"},
+        )
+        cards = add(windows[-1], "cards")
+        strip = add(add(cards, "edge", name="left"), "strip", size=160)
+        for card in ("pages", "filters", "marks", "measures"):
+            add(strip, "card", type=card)
+        top = add(cards, "edge", name="top")
+        for card in ("columns", "rows", "title"):
+            add(add(top, "strip", size=2147483647), "card", type=card)
+    for field in root.iter("column"):
+        name = field.get("name", "").strip("[]")
+        if name in {"Assigned", "Redeemers", "Pairs"}:
+            field.set("default-format", "n#,##0")
+        elif name in {
+            "Capture",
+            "Precision",
+            "Inactive",
+            "Recall",
+            "Response",
+            "Changed",
+        }:
+            field.set("default-format", 'n0.00"%"')
+        elif name in {"Difference", "Low", "High"}:
+            field.set("default-format", "n0.0000")
     E.indent(root)
     pack.writestr(
         "Retail_Analytics.twb", E.tostring(root, encoding="utf-8", xml_declaration=True)

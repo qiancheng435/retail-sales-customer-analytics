@@ -6,22 +6,34 @@ def test_tableau_package():
     with ZipFile("tableau/Retail_Analytics.twbx") as book:
         assert book.testzip() is None
         root = ElementTree.fromstring(book.read("Retail_Analytics.twb"))
-        paths = {c.get("dbname") for c in root.findall("./datasources/datasource/connection/named-connections/named-connection/connection")}
-        assert len(paths) == 5
+        paths = {
+            c.get("dbname")
+            for c in root.findall(
+                "./datasources/datasource/connection/named-connections/named-connection/connection"
+            )
+        }
+        assert len(paths) == 8
         assert paths | {"Retail_Analytics.twb"} == set(book.namelist())
         assert all(p.startswith("Data/") and p.endswith(".hyper") for p in paths)
     sheets = {w.get("name") for w in root.findall("./worksheets/worksheet")}
-    assert len(sheets) == 12
-    boards = {b.get("name"): {z.get("name") for z in b.findall("./zones/zone[@name]")}
-              for b in root.findall("./dashboards/dashboard")}
-    assert len(boards) == 3 and all(len(v) == 4 for v in boards.values())
+    assert len(sheets) == 24
+    boards = {
+        b.get("name"): {z.get("name") for z in b.findall("./zones/zone[@name]")}
+        for b in root.findall("./dashboards/dashboard")
+    }
+    assert len(boards) == 6 and all(len(v) == 4 for v in boards.values())
     assert set.union(*boards.values()) == sheets
+    hidden = root.findall("./windows/window[@hidden='true'][@class='worksheet']")
+    assert {w.get("name") for w in hidden} == sheets
+    assert all(w.find("cards") is not None for w in hidden)
     actions = root.findall("./actions/action")
-    assert len(actions) == 10
+    assert len(actions) == 22
     for a in actions:
         s = a.find("source")
         assert s.get("worksheet") in boards[s.get("dashboard")]
-        assert a.find("command/param[@name='target']").get("value") == s.get("dashboard")
+        assert a.find("command/param[@name='target']").get("value") == s.get(
+            "dashboard"
+        )
         assert a.find("activation").get("auto-clear") == "true"
 
 
@@ -34,9 +46,14 @@ def test_readme_tableau_links():
         r"\[!\[[^\]]+\]\((tableau/screenshots/\w+\.png)\)\]\((https://public.tableau.com/[^)]+)\)",
         Path("README.md").read_text(),
     )
-    assert len(previews) == 3
+    assert len(previews) == 6
     assert {Path(image).stem for image, _ in previews} == {
-        "SalesOverview", "CustomerInsights", "PromotionPerformance"
+        "SalesOverview",
+        "CustomerInsights",
+        "PromotionPerformance",
+        "Targeting",
+        "CampaignAudiences",
+        "DisplayStudy",
     }
     for image, target in previews:
         assert target == (

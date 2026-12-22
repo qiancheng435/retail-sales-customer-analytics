@@ -16,7 +16,11 @@ The 2017 panel covers **2,469 households**, **155,848 baskets**, **1,469,307 pur
 
 Click a preview to open its live dashboard. Select a mark to filter related charts, then click it again to clear the selection.
 
-[Sales Overview](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Customer Insights](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Promotion Performance](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Interaction guide](tableau/README.md)
+**Core views** · [Sales Overview](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Customer Insights](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Promotion Performance](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
+
+**Decision studies** · [Targeting](https://public.tableau.com/views/Retail_Analytics_17979172058300/Targeting?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Campaign Audiences](https://public.tableau.com/views/Retail_Analytics_17979172058300/CampaignAudiences?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Display Study](https://public.tableau.com/views/Retail_Analytics_17979172058300/DisplayStudy?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
+
+[Interaction guide and metric definitions](tableau/README.md)
 
 ## Key Business Findings
 
@@ -77,6 +81,12 @@ Seven mutually exclusive RFM segments cover all purchasing households. The 549 y
 
 [![Open Customer Insights in Tableau to compare RFM segments, Q4 purchasing and cohort retention](tableau/screenshots/CustomerInsights.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
+### Targeting
+
+Compare six strategies at the September 30 cutoff. At 20% capacity, select Monetary to inspect the value list and its separately ranked inactivity counterpart. [Full backtest across dates and capacities](reports/targeting.md)
+
+[![Open Targeting in Tableau](tableau/screenshots/Targeting.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/Targeting?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
+
 ## Customer Retention
 
 Of 1,983 households first observed in January, 88.5% shopped in December. This measures activity in that month and allows gaps between visits. [Cohort SQL](sql/05_retention.sql) · [Heatmap with cohort sizes](dashboard/retention.png)
@@ -88,6 +98,18 @@ Among campaigns contained within 2017, 371 of 1,490 distinct Type A participants
 [Campaign SQL](sql/06_campaigns.sql) · [Placement SQL](sql/07_promotions.sql) · [Campaign tables](reports/campaigns.md)
 
 [![Open Promotion Performance in Tableau to filter campaign reach and redemption rates by type](tableau/screenshots/PromotionPerformance.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
+
+### Campaign Audiences
+
+Select Champions to see 405 redemptions at the household–campaign level across 2,393 assignments. Labels use the 90 days before launch. [Compare all history windows](reports/campaign_targeting.md)
+
+[![Open Campaign Audiences in Tableau](tableau/screenshots/CampaignAudiences.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/CampaignAudiences?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
+
+### Display Study
+
+Select Matched to inspect the sample and both limits of the 95% interval. The nine models use different weights or samples. [Methods and coverage](reports/promotion_robustness.md)
+
+[![Open Display Study in Tableau](tableau/screenshots/DisplayStudy.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/DisplayStudy?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 ## Business Recommendations
 
