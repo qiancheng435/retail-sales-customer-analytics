@@ -1,10 +1,10 @@
 import pandas as pd
 
 RATES = set(
-    "share contribution discount_share redeemed rate repeat_rate growth support confidence share_of_net_change sales_share depth line_share matched eligible_rate reclassified precision recall capture inactivity bought30 bought60 bought90 spend_drop visit_drop coverage revenue_share".split()
+    "share contribution discount_share redeemed rate repeat_rate growth support confidence share_of_net_change sales_share depth line_share matched eligible_rate reclassified precision recall capture inactivity bought30 bought60 bought90 spend_drop visit_drop coverage revenue_share margin redemption".split()
 )
 USD = set(
-    "sales revenue abv rph per_eligible discounted per_cell ma4 change_usd min_sales max_sales per_selected future_sales cost hurdle".split()
+    "sales revenue abv rph per_eligible discounted per_cell ma4 change_usd min_sales max_sales per_selected future_sales cost hurdle fixed contact retailer_coupon basket dec_change".split()
 )
 
 

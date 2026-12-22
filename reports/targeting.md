@@ -33,6 +33,19 @@ Bought columns are cumulative return rates in days. Future sales and visits are 
 | Inactive | RFM        | 2,446      | 489        | 147         | 21.68%      | 72.11%   | 3.607  | 4.07%     | $96.57         | 21.68%       |
 | Inactive | Cadence    | 2,446      | 489        | 147         | 21.06%      | 70.07%   | 3.505  | 9.19%     | $217.79        | 21.06%       |
 
+## Are inactive candidates also reducing purchases?
+
+| Strategy   | Bought30   | Bought60   | Visits   | Spend Base   | Spend Drop   | Visit Base   | Visit Drop   |
+|:-----------|:-----------|:-----------|:---------|:-------------|:-------------|:-------------|:-------------|
+| Random     | 83.35%     | 90.98%     | 15.522   | 462.900      | 27.81%       | 462.900      | 27.17%       |
+| Monetary   | 51.33%     | 71.17%     | 4.182    | 371          | 33.15%       | 371          | 35.58%       |
+| Frequency  | 49.90%     | 70.14%     | 3.587    | 371          | 37.20%       | 371          | 35.31%       |
+| Recency    | 48.88%     | 68.51%     | 3.851    | 357          | 42.30%       | 357          | 40.90%       |
+| RFM        | 47.85%     | 67.89%     | 3.546    | 362          | 38.67%       | 362          | 37.29%       |
+| Cadence    | 58.90%     | 73.01%     | 7.930    | 359          | 37.60%       | 359          | 36.77%       |
+
+Use prior sales for the value list and recency as a simple inactivity screen. Do not substitute absence for declining spend. Random bases average across draws and decline rates pool valid draw selections.
+
 [All cutoffs and capacities](strategies.csv) · [Cumulative gains](figures/gains.png) · [Lift](figures/lift.png) · [Capacity sensitivity](figures/capacity.png)
 
 March 31 and June 30 are historical checks. September 30 is the final evaluation, already explored in the original project. Each includes all households observed since January through cutoff. No rule is fitted. Outcome windows do not overlap, but households recur. Historical checks at 20% follow.

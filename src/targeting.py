@@ -38,6 +38,19 @@ def compare(frame, repeats=200):
                 hits = truth[idx].sum(axis=1).mean()
                 revenue = sales[idx].sum(axis=1).mean()
                 recall = hits / truth.sum() if truth.any() else np.nan
+                outcomes = {}
+                for col in ["bought30", "bought60", "visits"]:
+                    outcomes[col] = x[col].to_numpy()[idx].mean()
+                for name, col in [
+                    ("spend", "spend_change"),
+                    ("visit", "frequency_change"),
+                ]:
+                    changes = x[col].to_numpy()[idx]
+                    valid = np.isfinite(changes)
+                    outcomes[name + "_base"] = valid.sum(axis=1).mean()
+                    outcomes[name + "_drop"] = (
+                        (changes[valid] <= -0.30).mean() if valid.any() else np.nan
+                    )
                 rows.append(
                     dict(
                         goal=goal,
@@ -52,6 +65,7 @@ def compare(frame, repeats=200):
                         capture=revenue / sales.sum() if sales.sum() else np.nan,
                         per_selected=revenue / k,
                         inactivity=inactive[idx].mean(),
+                        **outcomes,
                     )
                 )
     return pd.DataFrame(rows)

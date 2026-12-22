@@ -54,6 +54,11 @@ def test_capacity_ties_capture():
             frequency=1,
             score=1,
             overdue=2,
+            visits=1,
+            bought30=False,
+            bought60=False,
+            spend_change=-0.5,
+            frequency_change=0,
         )
     )
     a = compare(x)
