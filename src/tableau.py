@@ -38,7 +38,7 @@ sum(rev)::double as "Revenue",count(*)::double as "Lines" from a group by all"""
         100*sum(changed)/nullif(sum(qualified),0) as "Changed"
         from 'reports/campaign_segments.csv' where complete and lookback='90d' group by 1""",
     "Sensitivity": """select model as "Model",estimate as "Difference",pairs::double as "Pairs",
-        lower as "Low",upper as "High" from 'reports/specifications.csv'""",
+        lower as "Low",upper as "High",upper-lower as "Span",se as "Error" from 'reports/specifications.csv'""",
 }
 root = E.Element(
     "workbook",
@@ -159,11 +159,9 @@ def text(x, y, w, height, label, size, color, bg):
     add(add(z, "zone-style"), "format", attr="background-color", value=bg)
 
 
-def chart(i, label, src, dim, val, kind="Bar", interactive=True):
-    x = 14 + i % 2 * 543
-    y = 96 + i // 2 * 309
-    text(x, y, 529, 35, label, 12, "#153754", "#ffffff")
-    title = label.split("  ")[0]
+def chart(i, title, src, dim, val, kind="Bar", other=None, interactive=True):
+    x, y, w, height = layout[i]
+    text(x, y, w, 32, title, 12, "#173c40", "#ffffff")
     ws = add(sheets, "worksheet", name=title)
     table = add(ws, "table")
     view = add(table, "view")
@@ -171,7 +169,7 @@ def chart(i, label, src, dim, val, kind="Bar", interactive=True):
     dep = add(view, "datasource-dependencies", datasource=src)
     fields = {}
     for c, d in cols[src]:
-        if c not in (dim, val, "Age" if kind == "Square" else ""):
+        if c not in (dim, val, other):
             continue
         typ = "nominal" if d else "quantitative"
         add(
@@ -201,27 +199,42 @@ def chart(i, label, src, dim, val, kind="Bar", interactive=True):
         selection_relaxation_option="selection-relaxation-allow",
     )
     add(add(pane, "view"), "breakdown", value="auto")
-    add(pane, "mark", **{"class": kind})
+    mark = {
+        "Scatter": "Circle",
+        "Dot": "Circle",
+        "Matrix": "Square",
+        "Range": "GanttBar",
+        "Column": "Bar",
+    }.get(kind, kind)
+    add(pane, "mark", **{"class": mark})
     enc = add(pane, "encodings")
-    if kind == "Square":
+    row, col = dim, val
+    if kind == "Matrix":
+        col = other
         add(enc, "color", column=fields[val])
-    elif kind == "Bar":
-        add(enc, "text", column=fields[val])
+    elif kind == "Scatter":
+        row = other
+        add(enc, "lod", column=fields[dim])
+    elif kind == "Range":
+        add(enc, "size", column=fields[other])
+    else:
+        if kind in ("Line", "Column", "Area"):
+            row, col = val, dim
+        if kind not in ("Area", "Line"):
+            add(enc, "text", column=fields[val])
     rule = add(add(pane, "style"), "style-rule", element="mark")
-    if kind != "Square":
+    if kind != "Matrix":
         add(
             rule,
             "format",
-            attr="color",
-            value=["#087f82", "#214b72", "#cc601f", "#087f82"][i],
+            attr="mark-color",
+            value=["#097973", "#28526b", "#cb603c", "#347d83"][i],
         )
-    if kind == "Bar":
+    if kind not in ("Matrix", "Area", "Range", "Scatter", "Line"):
         add(rule, "format", attr="mark-labels-show", value="true")
-    add(table, "rows").text = fields[val if kind == "Line" else dim]
-    add(table, "cols").text = fields[
-        dim if kind == "Line" else "Age" if kind == "Square" else val
-    ]
-    zone(x, y + 35, 529, 262, name=title, show_title="false")
+    add(table, "rows").text = fields[row]
+    add(table, "cols").text = fields[col]
+    zone(x, y + 32, w, height - 32, name=title, show_title="false")
     add(add(points, "viewpoint", name=title), "zoom", type="entire-view")
     if interactive:
         act = add(
@@ -237,144 +250,182 @@ def chart(i, label, src, dim, val, kind="Bar", interactive=True):
         add(command, "param", name="target", value=page)
 
 
+# Each page leads with a decision. The small panels explain its context.
+wide = [
+    (18, 153, 654, 316),
+    (688, 153, 394, 548),
+    (18, 483, 318, 218),
+    (350, 483, 322, 218),
+]
+focus = [
+    (18, 153, 668, 300),
+    (702, 153, 380, 300),
+    (18, 465, 519, 236),
+    (553, 465, 529, 236),
+]
+study = [
+    (18, 153, 608, 268),
+    (642, 153, 440, 268),
+    (18, 433, 440, 268),
+    (474, 433, 608, 268),
+]
+paired = [
+    (18, 153, 568, 318),
+    (602, 153, 480, 318),
+    (18, 485, 568, 216),
+    (602, 485, 480, 216),
+]
 pages = [
     (
         "Sales Overview",
-        "01    SALES    /    $4.60M revenue     •     155,848 baskets     •     $29.49 average basket",
-        "Select a month or bar to filter the other charts. Click again to clear. Annual totals above stay fixed.",
+        "What filled the grocery basket?",
+        ["$4.60M   revenue", "155,848   baskets", "$29.49   per basket"],
+        "Select a month to explore its mix. The ten featured categories are fixed for the year.",
+        wide,
         [
-            ("Monthly revenue  /  USD", "Sales", "Month", "Revenue", "Line"),
-            (
-                "Category mix  /  USD · annual top 10 + remainder",
-                "Sales",
-                "Category",
-                "Revenue",
-            ),
-            ("Brand class  /  USD", "Sales", "Brand", "Revenue"),
-            ("Loyalty pricing  /  USD", "Sales", "Pricing", "Revenue"),
+            ("Monthly sales  /  USD", "Sales", "Month", "Revenue", "Line"),
+            ("Category sales  /  USD", "Sales", "Category", "Revenue"),
+            ("Brand mix  /  USD", "Sales", "Brand", "Revenue", "Column"),
+            ("Loyalty pricing  /  USD", "Sales", "Pricing", "Revenue", "Dot"),
         ],
     ),
     (
         "Customer Insights",
-        "02    HOUSEHOLDS    /    2,469 year-end households     •     2,446 eligible in September",
-        "Select a segment to compare the same label across scoring dates. The cohort matrix stays independent.",
+        "Who kept coming back?",
         [
-            ("Households  /  December RFM", "Customer", "Segment", "Households"),
-            ("Segment revenue  /  USD · December RFM", "Customer", "Segment", "Sales"),
-            ("Q4 purchase rate  /  % · September RFM", "Customer", "Segment", "Return"),
+            "2,469   year-end households",
+            "2,446   seen by September",
+            "590   September Champions",
+        ],
+        "Dark cells show stronger retention. Select a segment to compare September and December labels.",
+        focus,
+        [
             (
-                "Retention  /  first month × elapsed months · darker = higher",
+                "First shopping month × months since first trip",
                 "Cohorts",
                 "Cohort",
                 "Active",
-                "Square",
+                "Matrix",
+                "Age",
                 False,
+            ),
+            ("December households", "Customer", "Segment", "Households"),
+            ("December revenue  /  USD", "Customer", "Segment", "Sales", "Dot"),
+            (
+                "Q4 return  /  September segments (%)",
+                "Customer",
+                "Segment",
+                "Return",
+                "Dot",
             ),
         ],
     ),
     (
         "Promotion Performance",
-        "03    PROMOTIONS    /    19 full campaigns     •     2,001 redemption events",
-        "Select a type or campaign to filter campaign charts. Placement uses selling weeks only and stays independent.",
+        "Does reach predict redemption?",
+        ["19   complete campaigns", "5,657   assignments", "2,001   redemption events"],
+        "Hover over a dot or select an offer type. Placement stays independent and includes only weeks with a recorded sale.",
+        wide,
         [
-            ("Redemptions  /  events by campaign type", "Offers", "Type", "Events"),
-            ("Campaign reach  /  assigned households", "Offers", "Campaign", "Reach"),
             (
-                "Redemption rate  /  % of assigned households",
+                "Campaign reach vs redemption rate (%)",
                 "Offers",
                 "Campaign",
                 "Rate",
+                "Scatter",
+                "Reach",
             ),
+            ("Household redemption rate (%)", "Offers", "Campaign", "Rate", "Dot"),
+            ("Events by offer type", "Offers", "Type", "Events", "Column"),
             (
-                "Placement  /  USD per selling product–store–week",
+                "Sales per selling cell ($)",
                 "Placement",
                 "Placement",
                 "Dollars",
                 "Bar",
+                None,
                 False,
             ),
         ],
     ),
     (
         "Targeting",
-        "04    TARGETING    /    Sep 30     •     489 of 2,446 households     •     Next 90 days",
-        "Select a rule to compare two separate lists at 20% capacity. Top row targets value. Bottom row targets inactivity.",
+        "Value and inactivity need different lists",
+        ["489   contacts per list", "20%   capacity", "90   days after Sep 30"],
+        "Select a rule. The top row ranks for revenue. The bottom row reverses the ranking to find likely nonbuyers.",
+        paired,
         [
+            ("Share of future revenue captured", "Targeting", "Strategy", "Capture"),
             (
-                "Revenue captured  /  % of future sales",
-                "Targeting",
-                "Strategy",
-                "Capture",
-            ),
-            (
-                "Value precision  /  % selected in future top fifth",
+                "Share selected in the future top fifth",
                 "Targeting",
                 "Strategy",
                 "Precision",
+                "Dot",
             ),
             (
-                "Inactivity precision  /  % selected with no trip",
+                "Share selected with no return trip",
                 "Targeting",
                 "Strategy",
                 "Inactive",
+                "Dot",
             ),
             (
-                "Inactivity recall  /  % of all nonbuyers reached",
+                "Share of all nonbuyers reached",
                 "Targeting",
                 "Strategy",
                 "Recall",
+                "Bar",
             ),
         ],
     ),
     (
         "Campaign Audiences",
-        "05    PRE-LAUNCH RFM    /    90-day history     •     5,657 assignments     •     19 campaigns",
-        "Select a launch segment. Each household counts once per campaign. Annual comparison excludes 406 sparse histories.",
+        "Who qualified before launch?",
         [
-            ("Assigned  /  household–campaign pairs", "Launch", "Audience", "Assigned"),
+            "90   days of history",
+            "5,251   qualified assignments",
+            "406   sparse histories",
+        ],
+        "Hover for names. Each household counts once per campaign. Label changes exclude sparse histories.",
+        paired,
+        [
             (
-                "Redeemed  /  pairs with at least one redemption",
-                "Launch",
-                "Audience",
-                "Redeemers",
-            ),
-            (
-                "Response  /  % of assignments redeemed",
+                "Assignments vs redemption rate",
                 "Launch",
                 "Audience",
                 "Response",
+                "Scatter",
+                "Assigned",
             ),
-            (
-                "Label changed  /  % eligible vs year-end RFM",
-                "Launch",
-                "Audience",
-                "Changed",
-            ),
+            ("Different label at year end", "Launch", "Audience", "Changed", "Dot"),
+            ("Assignments by launch segment", "Launch", "Audience", "Assigned"),
+            ("Assignments with a redemption", "Launch", "Audience", "Redeemers", "Dot"),
         ],
     ),
     (
         "Display Study",
-        "06    DISPLAY STUDY    /    Display + mailer vs mailer only     •     Selling weeks",
-        "Select a model to inspect its 95% interval and sample. FE = fixed effects. Weights and samples vary. No causal claim.",
+        "Is a display worth testing?",
+        ["+0.078   matched units", "10,950   matched pairs", "112   matched stores"],
+        "Select a model. Intervals compare display plus mailer with mailer alone. Samples and weights vary across models.",
+        study,
         [
             (
-                "Unit difference  /  units per selling week",
-                "Sensitivity",
-                "Model",
-                "Difference",
-            ),
-            ("Sample size  /  product–store pairs", "Sensitivity", "Model", "Pairs"),
-            (
-                "Lower 95% limit  /  units per selling week",
+                "95% intervals  /  units per selling week",
                 "Sensitivity",
                 "Model",
                 "Low",
+                "Range",
+                "Span",
             ),
+            ("Estimated unit difference", "Sensitivity", "Model", "Difference", "Dot"),
+            ("Product–store pairs", "Sensitivity", "Model", "Pairs"),
             (
-                "Upper 95% limit  /  units per selling week",
+                "Clustered standard error",
                 "Sensitivity",
                 "Model",
-                "High",
+                "Error",
+                "Bar",
             ),
         ],
     ),
@@ -388,13 +439,13 @@ with TemporaryDirectory() as tmp, ZipFile(
     (folder / "Data").mkdir()
     for name, sql in queries.items():
         extract(name, sql)
-    for page, heading, hint, charts in pages:
+    for number, (page, heading, kpis, hint, layout, charts) in enumerate(pages, 1):
         board = add(boards, "dashboard", name=page)
         add(
             add(add(board, "style"), "style-rule", element="dashboard"),
             "format",
             attr="background-color",
-            value="#edf3f7",
+            value="#f6f5f0",
         )
         add(
             board,
@@ -417,8 +468,29 @@ with TemporaryDirectory() as tmp, ZipFile(
             name="Generic Phone",
             type="Phone",
         )
-        text(0, 0, 1100, 52, heading, 19, "#ffffff", "#13324f")
-        text(12, 56, 1076, 34, hint, 11, "#234562", "#edf3f7")
+        text(0, 0, 815, 54, heading, 20, "#ffffff", "#173c40")
+        text(
+            815,
+            0,
+            285,
+            54,
+            f"{number:02}    /    {page.upper()}",
+            11,
+            "#f3d7a6",
+            "#173c40",
+        )
+        for j, kpi in enumerate(kpis):
+            text(
+                18 + 358 * j,
+                65,
+                348,
+                44,
+                kpi,
+                14,
+                "#174745" if j != 2 else "#923e21",
+                "#e1f1ec" if j != 2 else "#fcebdc",
+            )
+        text(18, 111, 1064, 36, hint, 11, "#37575b", "#f6f5f0")
         for i, chartdef in enumerate(charts):
             chart(i, *chartdef)
         text(
@@ -426,10 +498,10 @@ with TemporaryDirectory() as tmp, ZipFile(
             713,
             1076,
             26,
-            "THE COMPLETE JOURNEY    /    2017     •     Observational panel     •     December 25 has no recorded purchases",
+            "Complete Journey   /   2017 panel      •      December 25 missing      •      Click again to reset      •      Header figures stay fixed",
             10,
             "#405971",
-            "#edf3f7",
+            "#f6f5f0",
         )
     # Expose dashboards only in the published tab strip.
     for ws in sheets:
@@ -449,7 +521,7 @@ with TemporaryDirectory() as tmp, ZipFile(
             add(add(top, "strip", size=2147483647), "card", type=card)
     for field in root.iter("column"):
         name = field.get("name", "").strip("[]")
-        if name in {"Assigned", "Redeemers", "Pairs"}:
+        if name in {"Assigned", "Redeemers", "Pairs", "Households"}:
             field.set("default-format", "n#,##0")
         elif name in {
             "Capture",

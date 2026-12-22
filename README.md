@@ -107,7 +107,7 @@ Select Champions to see 405 redemptions at the household–campaign level across
 
 ### Display Study
 
-Select Matched to inspect the sample and both limits of the 95% interval. The nine models use different weights or samples. [Methods and coverage](reports/promotion_robustness.md)
+Select Matched to compare the 95% interval, point estimate, pair count and clustered standard error. The nine models use different weights or samples. [Methods and coverage](reports/promotion_robustness.md)
 
 [![Open Display Study in Tableau](tableau/screenshots/DisplayStudy.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/DisplayStudy?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 

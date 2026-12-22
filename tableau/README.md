@@ -2,11 +2,11 @@
 
 [Open the live Tableau dashboard](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
-[Download the packaged workbook](Retail_Analytics.twbx) and open it in Tableau. Each page contains four worksheets. Select a mark to filter related charts and clear the selection to restore the full view. Headers give fixed annual context.
+[Download the packaged workbook](Retail_Analytics.twbx) and open it in Tableau. Each page contains four worksheets. Select a mark to filter related charts and clear the selection to restore the full view. Header figures stay fixed as you filter.
 
 | Page | Try this selection | Scope |
 |---|---|---|
-| [Sales Overview](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) | Select Private in Brand class | Monthly sales, loyalty pricing and category revenue. Top ten membership stays fixed at the annual level. |
+| [Sales Overview](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) | Select Private in Brand mix | Monthly sales, loyalty pricing and category revenue. Top ten membership stays fixed at the annual level. |
 | [Customer Insights](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) | Select Champions | Compare December profiles with the same segment label scored independently in September. Cohorts remain independent. |
 | [Promotion Performance](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) | Select Type A | Compare campaign reach and redemption rates within the 19 calendar-contained campaigns. Selling-week placement averages remain independent. |
 | [Targeting](https://public.tableau.com/views/Retail_Analytics_17979172058300/Targeting?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) | Select Monetary | September 30, 20% capacity and two separate rankings. The value list captures 50.63% of future sales. The inactivity list prioritizes low historical spend. |
@@ -42,3 +42,12 @@ The published view opens with all brands included. The tab bar shows only the si
 - Select Private and check that loyalty and regular revenue round to $859,059 and $439,512. Clear the selection to restore all brands.
 - Select Champions and check that both segment comparisons narrow to Champions while the cohort matrix remains visible. Clear to restore seven groups.
 - Select Type A and check that both campaign charts show #08, #13, #18 and #27. Clear to restore all 19 campaigns.
+
+## Reading the charts
+
+- Read the sales line from January to December. Hover to see the monthly amount. The category remainder keeps revenue reconcilable.
+- Read the cohort matrix across each row. Blank future months have no opportunity to return.
+- On the two campaign scatterplots, each point represents one campaign or one pre-launch segment. Hover for its identity. Reach and assignment counts are on the vertical axis.
+- In the display study, each horizontal interval begins at the lower confidence limit. Its width equals the upper limit minus the lower limit. The raw interval spans zero. Compare estimates on the same sample before interpreting changes.
+
+Layout references include Israel Ayoola’s [Superstore Sales Dashboard](https://public.tableau.com/app/profile/israel.ayo/viz/SuperstoreSalesDashboard_17403964185480/KPIsSummary) and Ananya D’s [Superstore Sales and Orders](https://public.tableau.com/app/profile/ananya.dikshit/viz/SuperstoreSalesandOrdersDashboard-TheBarChartWay/Dashboard2).

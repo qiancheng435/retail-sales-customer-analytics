@@ -64,3 +64,18 @@ def test_readme_tableau_links():
         header = Path(image).read_bytes()[:24]
         assert header.startswith(b"\x89PNG\r\n\x1a\n")
         assert unpack(">II", header[16:24]) == (2400, 1616)
+
+
+def test_visual_encodings():
+    with ZipFile("tableau/Retail_Analytics.twbx") as book:
+        root = ElementTree.fromstring(book.read("Retail_Analytics.twb"))
+    marks = root.findall(".//pane/mark")
+    assert {"Line", "Square", "Circle", "Bar", "GanttBar"} <= {
+        m.get("class") for m in marks
+    }
+    ranges = [
+        p for p in root.findall(".//pane") if p.find("mark").get("class") == "GanttBar"
+    ]
+    assert len(ranges) == 1
+    assert "Span" in ranges[0].find("encodings/size").get("column")
+    assert len(root.findall(".//encodings/lod")) == 2
