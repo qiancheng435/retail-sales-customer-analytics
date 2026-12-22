@@ -9,10 +9,16 @@ Where should a grocery retailer invest its next retention and merchandising budg
 - **Test complementary placement.** Pasta sauce and dry pasta appeared together in 3,528 baskets, 10.89 times the joint frequency expected under independence.
 - **Verify the value of display space.** Across 10,950 matched product–store pairs, adding a display to a mailer was associated with 0.078 more units per selling week (95% CI 0.045–0.112).
 
-**DuckDB SQL · Python · Parquet · Plotly · Jupyter · pytest**  
+**DuckDB SQL · Python · Tableau · Parquet · Plotly · Jupyter · pytest**  
 [Management brief](reports/executive_summary.md) · [Proposed experiments](reports/business_recommendations.md) · [Statistical analysis](reports/display_study.md)
 
-## Dashboard Preview
+## Tableau Workbook
+
+[Download Retail Analytics (.twbx)](tableau/Retail_Analytics.twbx) · [Interaction guide and data model](tableau/README.md)
+
+Explore sales, household segments and promotion performance across three Tableau dashboards. Select a brand, segment or campaign type to filter related views.
+
+## Offline Plotly Dashboard Preview
 
 ![Weekly retailer revenue, category shares, products and basket performance](dashboard/sales.png)
 
