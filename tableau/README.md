@@ -1,5 +1,7 @@
 # Retail Analytics in Tableau
 
+[Open the live Tableau dashboard](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview)
+
 [Download the packaged workbook](Retail_Analytics.twbx) and open it in Tableau. Each page contains four worksheets. Select a mark to filter related charts and clear the selection to restore the full view. Headers give fixed annual context.
 
 | Page | Try this selection | Scope |
@@ -25,3 +27,12 @@ python -m pytest tests/test_tableau.py
 ```
 
 The [builder](../src/tableau.py) reads local DuckDB tables, checks total revenue, writes temporary extracts and packages the dashboard definitions and extracts together.
+
+
+## Public view checks
+
+The published view opens with all brands included. Its navigation shows only the three dashboards. The packaged source also exposes supporting worksheets for editing.
+
+- Select Private and check that loyalty and regular revenue round to $859,059 and $439,512. Clear the selection to restore all brands.
+- Select Champions and check that both segment comparisons narrow to Champions while the cohort matrix remains visible. Clear to restore seven groups.
+- Select Type A and check that both campaign charts show #08, #13, #18 and #27. Clear to restore all 19 campaigns.

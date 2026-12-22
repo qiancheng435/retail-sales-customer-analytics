@@ -1,5 +1,7 @@
 # Retail Sales, Customer Segmentation & Promotion Performance Analytics
 
+**[Open the interactive Tableau dashboard ↗](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview)** · [Download the workbook](tableau/Retail_Analytics.twbx) · [View the SQL](sql)
+
 ## Executive Summary
 
 Where should a grocery retailer invest its next retention and merchandising budget? This analysis follows **2,469 households** through **155,848 baskets**, **1,469,307 purchase lines** and **20,940,529 promotion records** in 2017. Observed retailer revenue totaled **$4,596,039.58**.
@@ -14,7 +16,7 @@ Where should a grocery retailer invest its next retention and merchandising budg
 
 ## Tableau Workbook
 
-[Download Retail Analytics (.twbx)](tableau/Retail_Analytics.twbx) · [Interaction guide and data model](tableau/README.md)
+[Explore all three views on Tableau Public](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview) · [Interaction guide and data model](tableau/README.md)
 
 Explore sales, household segments and promotion performance across three Tableau dashboards. Select a brand, segment or campaign type to filter related views.
 
