@@ -1,4 +1,12 @@
 -- profiles validation thresholds
+create or replace macro rfm_label(rs,fs,ms) as case
+when rs>=4 and fs>=4 and ms>=4 then 'Champions'
+when rs<=2 and greatest(fs,ms)>=4 then 'At Risk'
+when rs=1 then 'Hibernating'
+when fs>=4 then 'Loyal'
+when rs>=4 and fs<=2 then 'Recent'
+when rs>=3 and greatest(fs,ms)>=3 then 'Potential Loyalists'
+else 'Other' end;
 create or replace macro segment_at(cutoff) as table
 with totals as (
 select household_id,cutoff-max(dt) r,count(*) f,sum(revenue) m
@@ -8,14 +16,7 @@ select *,5-floor(4.999*percent_rank() over(order by r)) rs,
 1+floor(4.999*percent_rank() over(order by f)) fs,
 1+floor(4.999*percent_rank() over(order by m)) ms from totals
 )
-select *,case
-when rs>=4 and fs>=4 and ms>=4 then 'Champions'
-when rs<=2 and greatest(fs,ms)>=4 then 'At Risk'
-when rs=1 then 'Hibernating'
-when fs>=4 then 'Loyal'
-when rs>=4 and fs<=2 then 'Recent'
-when rs>=3 and greatest(fs,ms)>=3 then 'Potential Loyalists'
-else 'Other' end segment from scored;
+select *,rfm_label(rs,fs,ms) segment from scored;
 create or replace table rfm as from segment_at((select max(dt) from baskets));
 create or replace table thresholds as
 select rs score,min(r) min_days,max(r) max_days from rfm group by rs;

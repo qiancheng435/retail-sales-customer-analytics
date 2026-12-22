@@ -1,0 +1,57 @@
+"""Evaluate fixed rules. No model fitting or optimization on outcomes."""
+
+import numpy as np
+import pandas as pd
+
+
+def compare(frame, repeats=200):
+    x = frame.sort_values("household_id").reset_index(drop=True)
+    n = len(x)
+    sales = x.future_sales.to_numpy()
+    inactive = (~x.bought90).to_numpy()
+    value = np.zeros(n, bool)
+    value[np.argsort(-sales, kind="stable")[: n // 5]] = True
+    rng = np.random.default_rng(435)
+    random = np.stack([rng.permutation(n) for _ in range(repeats)])
+    fallback = (
+        x.recency / x.median_gap.median() if x.median_gap.notna().any() else x.recency
+    )
+    scores = {
+        "Monetary": x.monetary,
+        "Frequency": x.frequency,
+        "Recency": -x.recency,
+        "RFM": x.score,
+        "Cadence": -x.overdue.fillna(fallback),
+    }
+    rows = []
+    for goal, truth, sign in [("Value", value, -1), ("Inactive", inactive, 1)]:
+        orders = {
+            k: np.argsort(sign * v.to_numpy(), kind="stable")[None, :]
+            for k, v in scores.items()
+        }
+        for strategy, order in dict(Random=random, **orders).items():
+            for capacity in (10, 20, 30):
+                k = n * capacity // 100
+                if k == 0:
+                    continue
+                idx = order[:, :k]
+                hits = truth[idx].sum(axis=1).mean()
+                revenue = sales[idx].sum(axis=1).mean()
+                recall = hits / truth.sum() if truth.any() else np.nan
+                rows.append(
+                    dict(
+                        goal=goal,
+                        strategy=strategy,
+                        capacity=capacity,
+                        eligible=n,
+                        selected=k,
+                        positives=truth.sum(),
+                        precision=hits / k,
+                        recall=recall,
+                        lift=recall * n / k,
+                        capture=revenue / sales.sum() if sales.sum() else np.nan,
+                        per_selected=revenue / k,
+                        inactivity=inactive[idx].mean(),
+                    )
+                )
+    return pd.DataFrame(rows)
