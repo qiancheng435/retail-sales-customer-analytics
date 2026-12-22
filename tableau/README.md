@@ -37,7 +37,7 @@ The [builder](../src/tableau.py) reads local DuckDB tables, checks total revenue
 
 ## Public view checks
 
-The published view opens with all brands included. Its navigation shows only the six dashboards when tabs are enabled. Use the direct links above for independent access. All 24 supporting worksheets are hidden in the package and can be unhidden for editing.
+The published view opens with all brands included. The tab bar shows only the six dashboards. After republishing, check **Settings → Show Sheets** on Tableau Public and verify navigation in a signed-out browser. Use the direct links above for independent access. All 24 supporting worksheets are hidden in the package and can be unhidden for editing.
 
 - Select Private and check that loyalty and regular revenue round to $859,059 and $439,512. Clear the selection to restore all brands.
 - Select Champions and check that both segment comparisons narrow to Champions while the cohort matrix remains visible. Clear to restore seven groups.
