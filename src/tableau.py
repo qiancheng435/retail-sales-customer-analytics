@@ -78,8 +78,15 @@ def extract(name, sql):
     ds = add(
         sources, "datasource", inline="true", name=name, caption=name, version="18.1"
     )
-    conn = add(
-        ds,
+    conn = add(ds, "connection", **{"class": "federated"})
+    child = add(
+        add(conn, "named-connections"),
+        "named-connection",
+        caption=name,
+        name="hyper." + name,
+    )
+    add(
+        child,
         "connection",
         **{"class": "hyper"},
         dbname=path,
@@ -87,7 +94,14 @@ def extract(name, sql):
         tablename="Extract",
         server="",
     )
-    add(conn, "relation", name="Extract", table="[Extract].[Extract]", type="table")
+    add(
+        conn,
+        "relation",
+        connection="hyper." + name,
+        name="Extract",
+        table="[Extract].[Extract]",
+        type="table",
+    )
     records = add(conn, "metadata-records")
     for i, (c, dim) in enumerate(cols[name]):
         rec = add(records, "metadata-record", **{"class": "column"})

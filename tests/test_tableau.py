@@ -6,7 +6,7 @@ def test_tableau_package():
     with ZipFile("tableau/Retail_Analytics.twbx") as book:
         assert book.testzip() is None
         root = ElementTree.fromstring(book.read("Retail_Analytics.twb"))
-        paths = {c.get("dbname") for c in root.findall("./datasources/datasource/connection")}
+        paths = {c.get("dbname") for c in root.findall("./datasources/datasource/connection/named-connections/named-connection/connection")}
         assert len(paths) == 5
         assert paths | {"Retail_Analytics.twb"} == set(book.namelist())
         assert all(p.startswith("Data/") and p.endswith(".hyper") for p in paths)
