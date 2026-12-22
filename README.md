@@ -1,6 +1,6 @@
 # Retail Sales, Customer Segmentation & Promotion Performance Analytics
 
-**[Open the interactive Tableau dashboard ↗](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview)** · [Download the workbook](tableau/Retail_Analytics.twbx) · [View the SQL](sql)
+**[Open the interactive Tableau dashboard ↗](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)** · [Download the workbook](tableau/Retail_Analytics.twbx) · [View the SQL](sql)
 
 ## Executive Summary
 
@@ -18,11 +18,11 @@ Where should a grocery retailer invest its next retention and merchandising budg
 
 Click a preview to open its live dashboard. Select a mark to filter related charts, then click it again to clear the selection.
 
-[Sales Overview](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview) · [Customer Insights](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/CustomerInsights) · [Promotion Performance](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/PromotionPerformance) · [Interaction guide](tableau/README.md)
+[Sales Overview](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Customer Insights](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Promotion Performance](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes) · [Interaction guide](tableau/README.md)
 
 ### Sales Overview
 
-[![Open Sales Overview in Tableau to explore monthly revenue, categories, brands and loyalty pricing](tableau/screenshots/SalesOverview.png)](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview)
+[![Open Sales Overview in Tableau to explore monthly revenue, categories, brands and loyalty pricing](tableau/screenshots/SalesOverview.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 ## Key Business Findings
 
@@ -81,7 +81,7 @@ Seven mutually exclusive RFM segments cover all purchasing households. The 549 y
 
 [Scoring SQL](sql/04_customers.sql) · [Profiles and validation](reports/customers.md)
 
-[![Open Customer Insights in Tableau to compare RFM segments, Q4 purchasing and cohort retention](tableau/screenshots/CustomerInsights.png)](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/CustomerInsights)
+[![Open Customer Insights in Tableau to compare RFM segments, Q4 purchasing and cohort retention](tableau/screenshots/CustomerInsights.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/CustomerInsights?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 ## Customer Retention
 
@@ -93,7 +93,7 @@ Among campaigns contained within 2017, 371 of 1,490 distinct Type A participants
 
 [Campaign SQL](sql/06_campaigns.sql) · [Placement SQL](sql/07_promotions.sql) · [Campaign tables](reports/campaigns.md)
 
-[![Open Promotion Performance in Tableau to filter campaign reach and redemption rates by type](tableau/screenshots/PromotionPerformance.png)](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/PromotionPerformance)
+[![Open Promotion Performance in Tableau to filter campaign reach and redemption rates by type](tableau/screenshots/PromotionPerformance.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/PromotionPerformance?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 ## Business Recommendations
 

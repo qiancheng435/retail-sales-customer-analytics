@@ -39,7 +39,11 @@ def test_readme_tableau_links():
         "SalesOverview", "CustomerInsights", "PromotionPerformance"
     }
     for image, target in previews:
-        assert target.endswith("/Retail_Analytics_17979172058300/" + Path(image).stem)
+        assert target == (
+            "https://public.tableau.com/views/Retail_Analytics_17979172058300/"
+            + Path(image).stem
+            + "?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes"
+        )
         header = Path(image).read_bytes()[:24]
         assert header.startswith(b"\x89PNG\r\n\x1a\n")
         assert unpack(">II", header[16:24]) == (2400, 1616)

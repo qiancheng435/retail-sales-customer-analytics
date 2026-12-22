@@ -1,6 +1,6 @@
 # Retail Analytics in Tableau
 
-[Open the live Tableau dashboard](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview)
+[Open the live Tableau dashboard](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
 
 [Download the packaged workbook](Retail_Analytics.twbx) and open it in Tableau. Each page contains four worksheets. Select a mark to filter related charts and clear the selection to restore the full view. Headers give fixed annual context.
 
