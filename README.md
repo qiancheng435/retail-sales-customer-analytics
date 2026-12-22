@@ -14,17 +14,15 @@ Where should a grocery retailer invest its next retention and merchandising budg
 **DuckDB SQL · Python · Tableau · Parquet · Plotly · Jupyter · pytest**  
 [Management brief](reports/executive_summary.md) · [Proposed experiments](reports/business_recommendations.md) · [Statistical analysis](reports/display_study.md)
 
-## Tableau Workbook
+## Interactive Tableau Dashboards
 
-[Explore all three views on Tableau Public](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview) · [Interaction guide and data model](tableau/README.md)
+Click a preview to open its live dashboard. Select a mark to filter related charts, then click it again to clear the selection.
 
-Explore sales, household segments and promotion performance across three Tableau dashboards. Select a brand, segment or campaign type to filter related views.
+[Sales Overview](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview) · [Customer Insights](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/CustomerInsights) · [Promotion Performance](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/PromotionPerformance) · [Interaction guide](tableau/README.md)
 
-## Offline Plotly Dashboard Preview
+### Sales Overview
 
-![Weekly retailer revenue, category shares, products and basket performance](dashboard/sales.png)
-
-[Customer view](dashboard/customers.png) · [Promotion view](dashboard/promotions.png) · [Offline dashboard](dashboard/retail_dashboard.html) — download the raw HTML and open it locally. Use the tabs, hover for values and filter the campaign scatterplot by type.
+[![Open Sales Overview in Tableau to explore monthly revenue, categories, brands and loyalty pricing](tableau/screenshots/SalesOverview.png)](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/SalesOverview)
 
 ## Key Business Findings
 
@@ -44,7 +42,7 @@ The Complete Journey panel includes purchases at 457 observed stores and 68,509 
 
 ## Tools & Technologies
 
-DuckDB handles joins, date windows, ranking, cohort grids and scoring. Python uses pyreadr and PyArrow for ingestion, pandas, NumPy and SciPy for summaries and inference, Plotly for the offline report and Playwright for Chrome screenshots.
+DuckDB handles joins, date windows, ranking, cohort grids and scoring. Python uses pyreadr and PyArrow for ingestion, pandas, NumPy and SciPy for summaries and inference and the Hyper API for Tableau extracts. The [offline Plotly report](dashboard/retail_dashboard.html) is available separately.
 
 ## Data Architecture
 
@@ -83,7 +81,7 @@ Seven mutually exclusive RFM segments cover all purchasing households. The 549 y
 
 [Scoring SQL](sql/04_customers.sql) · [Profiles and validation](reports/customers.md)
 
-![Household mix, later buying and monthly retention](dashboard/customers.png)
+[![Open Customer Insights in Tableau to compare RFM segments, Q4 purchasing and cohort retention](tableau/screenshots/CustomerInsights.png)](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/CustomerInsights)
 
 ## Customer Retention
 
@@ -95,7 +93,7 @@ Among campaigns contained within 2017, 371 of 1,490 distinct Type A participants
 
 [Campaign SQL](sql/06_campaigns.sql) · [Placement SQL](sql/07_promotions.sql) · [Campaign tables](reports/campaigns.md)
 
-![Coupon reach, discount shares and matched placement comparison](dashboard/promotions.png)
+[![Open Promotion Performance in Tableau to filter campaign reach and redemption rates by type](tableau/screenshots/PromotionPerformance.png)](https://public.tableau.com/app/profile/jinxiuprospect/viz/Retail_Analytics_17979172058300/PromotionPerformance)
 
 ## Business Recommendations
 
@@ -123,7 +121,7 @@ make all
 make test
 ```
 
-The first run downloads pinned files. Verified files are reused. Local CSVs live under data/exports. Run `make screenshots` with Google Chrome installed to refresh the committed PNGs. CI runs publication checks without source data. Full integration tests require the local database.
+The first run downloads pinned files. Verified files are reused. Local CSVs live under data/exports. Run `make screenshots` with Google Chrome installed to refresh the offline Plotly previews. The README images are high-resolution renders of the published Tableau views. CI runs publication checks without source data. Full integration tests require the local database.
 
 ## Data Sources
 

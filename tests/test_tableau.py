@@ -23,3 +23,23 @@ def test_tableau_package():
         assert s.get("worksheet") in boards[s.get("dashboard")]
         assert a.find("command/param[@name='target']").get("value") == s.get("dashboard")
         assert a.find("activation").get("auto-clear") == "true"
+
+
+def test_readme_tableau_links():
+    import re
+    from pathlib import Path
+    from struct import unpack
+
+    previews = re.findall(
+        r"\[!\[[^\]]+\]\((tableau/screenshots/\w+\.png)\)\]\((https://public.tableau.com/[^)]+)\)",
+        Path("README.md").read_text(),
+    )
+    assert len(previews) == 3
+    assert {Path(image).stem for image, _ in previews} == {
+        "SalesOverview", "CustomerInsights", "PromotionPerformance"
+    }
+    for image, target in previews:
+        assert target.endswith("/Retail_Analytics_17979172058300/" + Path(image).stem)
+        header = Path(image).read_bytes()[:24]
+        assert header.startswith(b"\x89PNG\r\n\x1a\n")
+        assert unpack(">II", header[16:24]) == (2400, 1616)
