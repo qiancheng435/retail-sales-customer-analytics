@@ -119,8 +119,8 @@ Source columns appear with their Parquet types and null counts. Excess rows comp
 
 | Complete   | Campaigns   | Assignments   | Events   |
 |:-----------|:------------|:--------------|:---------|
-| True       | 19          | 5,657         | 2,001    |
 | False      | 8           | 932           | 101      |
+| True       | 19          | 5,657         | 2,001    |
 
 ## Promotion coverage
 
@@ -138,8 +138,8 @@ Source columns appear with their Parquet types and null counts. Excess rows comp
 | 4       | 2          | 3          | 56          | 95          | $1,628.58   | $2,984.71   |
 | 5       | 0          | 1          | 96          | 780         | $2,987.23   | $24,879.75  |
 
-Remove 4,872 repeated coupon mappings at the bridge. All 6,589 assignments survive campaign and household joins. All 2,102 redemption rows match assignment, coupon pool and campaign dates. Keep repeated events because no event ID distinguishes repeats. Sixteen coupon mappings lack product metadata. Preserve these for pool checks. Demographics cover 801 of 2,469 purchasing households. Leave other attributes missing.
+Remove 4,872 repeated coupon mappings at the bridge. 6,589 of 6,589 assignments survive campaign enrichment. 2,102 of 2,102 redemption rows match assignment, coupon pool and dates. Preserve repeated events without an event ID and keep 16 mappings lacking product metadata for pool checks. Demographics cover 801 of 2,469 purchasing households. Leave unknown attributes missing.
 
-Basket signatures agree with distinct IDs. Keep zero prices and 8,869 zero quantities ($12.52) for reconciliation. No negative quantities. Twenty sub-cent values are floating residuals. Round revenue to cents. Flag 3,507 coupon excesses and avoid interpreting line cash estimates as receipts. Retain high values including $840 lines. Exclude gasoline and missing product types from measured quantities (21,007 lines) because gasoline reaches 89,638 raw units. Retain all revenue including 4,836 unmapped lines ($172.57). Unclassified includes missing categories.
+There are 155,848 basket signatures and 155,848 distinct basket IDs. Keep 11,226 zero prices and 8,869 zero quantities ($12.52) for reconciliation. Negative quantities total 0. Round 20 sub-cent values to cents. Flag 3,507 coupon excesses and avoid interpreting line cash estimates as receipts. Retain purchases through $840.00. Exclude gasoline and missing product types from measured quantities (21,007 lines). Gasoline reaches 89,638 raw units. Keep 4,836 lines with unknown brand ($172.57) in revenue.
 
-12,785 placement keys have two distinct records. Treat conflicts as unknown. Null records mean no lookup hit. December 25 has no recorded trips. Cause unknown. Suppress growth across incomplete periods.
+Treat 12,785 conflicting placement keys and missing lookups as unknown. Suppress growth across incomplete periods. Dates without recorded trips (cause unknown) — December 25.

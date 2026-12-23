@@ -4,24 +4,31 @@ import numpy as np
 import pandas as pd
 
 
-def compare(frame, repeats=200):
-    x = frame.sort_values("household_id").reset_index(drop=True)
-    n = len(x)
-    sales = x.future_sales.to_numpy()
-    inactive = (~x.bought90).to_numpy()
+def compare(frame: pd.DataFrame, repeats: int = 200) -> pd.DataFrame:
+    """Evaluate one cutoff at fixed capacity. Stable ID order breaks historical ties.
+
+    Return one row per objective, rule and capacity. Random metrics average
+    seeded permutations. All eligible nonbuyers stay in the evaluation.
+    """
+    panel = frame.sort_values("household_id").reset_index(drop=True)
+    n = len(panel)
+    sales = panel.future_sales.to_numpy()
+    inactive = (~panel.bought90).to_numpy()
     value = np.zeros(n, bool)
     value[np.argsort(-sales, kind="stable")[: n // 5]] = True
     rng = np.random.default_rng(435)
     random = np.stack([rng.permutation(n) for _ in range(repeats)])
     fallback = (
-        x.recency / x.median_gap.median() if x.median_gap.notna().any() else x.recency
+        panel.recency / panel.median_gap.median()
+        if panel.median_gap.notna().any()
+        else panel.recency
     )
     scores = {
-        "Monetary": x.monetary,
-        "Frequency": x.frequency,
-        "Recency": -x.recency,
-        "RFM": x.score,
-        "Cadence": -x.overdue.fillna(fallback),
+        "Monetary": panel.monetary,
+        "Frequency": panel.frequency,
+        "Recency": -panel.recency,
+        "RFM": panel.score,
+        "Cadence": -panel.overdue.fillna(fallback),
     }
     rows = []
     for goal, truth, sign in [("Value", value, -1), ("Inactive", inactive, 1)]:
@@ -40,12 +47,12 @@ def compare(frame, repeats=200):
                 recall = hits / truth.sum() if truth.any() else np.nan
                 outcomes = {}
                 for col in ["bought30", "bought60", "visits"]:
-                    outcomes[col] = x[col].to_numpy()[idx].mean()
+                    outcomes[col] = panel[col].to_numpy()[idx].mean()
                 for name, col in [
                     ("spend", "spend_change"),
                     ("visit", "frequency_change"),
                 ]:
-                    changes = x[col].to_numpy()[idx]
+                    changes = panel[col].to_numpy()[idx]
                     valid = np.isfinite(changes)
                     outcomes[name + "_base"] = valid.sum(axis=1).mean()
                     outcomes[name + "_drop"] = (

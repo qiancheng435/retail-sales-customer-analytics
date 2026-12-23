@@ -4,125 +4,1123 @@
     "value": 4596039.58,
     "source": "sql/03_sales.sql \u00b7 kpi",
     "period": "2017-01-01 to 2017-12-31",
-    "definition": "Retailer revenue in USD"
+    "definition": "Retailer revenue in USD",
+    "notebook_section": "04 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "sum(round(sales_value,2))",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "trips",
     "value": 155848.0,
     "source": "sql/03_sales.sql \u00b7 kpi",
     "period": "2017-01-01 to 2017-12-31",
-    "definition": "Distinct baskets"
+    "definition": "Distinct baskets",
+    "notebook_section": "04 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count(distinct basket_id)",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "households",
     "value": 2469.0,
     "source": "sql/03_sales.sql \u00b7 kpi",
     "period": "2017-01-01 to 2017-12-31",
-    "definition": "Purchasing households"
+    "definition": "Purchasing households",
+    "notebook_section": "04 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count(distinct household_id)",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Value_Monetary_capture",
     "value": 0.5062804692007419,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected revenue / eligible revenue",
+    "numerator": 586696.13,
+    "denominator": 1158836.19
   },
   {
     "metric": "Value_RFM_capture",
     "value": 0.46555968363397426,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected revenue / eligible revenue",
+    "numerator": 539507.41,
+    "denominator": 1158836.19
   },
   {
     "metric": "Inactive_Recency_precision",
     "value": 0.2310838445807771,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected nonbuyers / selected",
+    "numerator": 113,
+    "denominator": 489
   },
   {
     "metric": "Inactive_Cadence_precision",
     "value": 0.21063394683026584,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected nonbuyers / selected",
+    "numerator": 103,
+    "denominator": 489
   },
   {
     "metric": "Inactive_RFM_precision",
     "value": 0.2167689161554192,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected nonbuyers / selected",
+    "numerator": 106,
+    "denominator": 489
   },
   {
     "metric": "reclassification",
     "value": 0.5174252523328889,
     "source": "sql/09_campaign_snapshots.sql \u00b7 campaign_windows",
     "period": "2017 calendar-contained campaigns",
-    "definition": "Label differs from annual among eligible 90-day assignments"
+    "definition": "Label differs from annual among eligible 90-day assignments",
+    "notebook_section": "07 \u00b7 Could we have identified these households?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "changed / qualified assignments",
+    "numerator": 2717,
+    "denominator": 5251
   },
   {
     "metric": "Raw",
     "value": 0.07370165587035077,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "difference of pooled selling-week means",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Matched",
     "value": 0.07826410310492544,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "mean of within-pair differences",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Pair + week FE",
     "value": 0.08631438751023043,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Positive FE",
     "value": 0.0863957097672114,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Price + deal FE",
     "value": 0.06013324646700493,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Two each FE",
     "value": 0.146178798911265,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Full weeks FE",
     "value": 0.08658618436685074,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201352",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Before W47 FE",
     "value": 0.07626034742745522,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201346",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
   },
   {
     "metric": "Trim volume FE",
     "value": 0.04761800563765996,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "07 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "abv",
+    "value": 29.49052653867871,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Dollars per basket",
+    "notebook_section": "04 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "revenue / trips",
+    "numerator": 4596039.58,
+    "denominator": 155848
+  },
+  {
+    "metric": "Households_80",
+    "value": 0.4175779667881733,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Minimum share accounting for 80% of sales",
+    "notebook_section": "04 \u00b7 Concentration",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "first crossing rank / sold population",
+    "numerator": 1031,
+    "denominator": 2469
+  },
+  {
+    "metric": "Products_80",
+    "value": 0.1591031835233327,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Minimum share accounting for 80% of sales",
+    "notebook_section": "04 \u00b7 Concentration",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "first crossing rank / sold population",
+    "numerator": 10900,
+    "denominator": 68509
+  },
+  {
+    "metric": "National_sales",
+    "value": 0.717421304278672,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "03 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "sales sales / applicable sales",
+    "numerator": 3297296.71,
+    "denominator": 4596039.58
+  },
+  {
+    "metric": "National_deal",
+    "value": 0.4463002481811835,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "03 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "deal sales / applicable sales",
+    "numerator": 1471584.34,
+    "denominator": 3297296.71
+  },
+  {
+    "metric": "Private_sales",
+    "value": 0.28254114817697024,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "03 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "sales sales / applicable sales",
+    "numerator": 1298570.3,
+    "denominator": 4596039.58
+  },
+  {
+    "metric": "Private_deal",
+    "value": 0.6615419588758499,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "03 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "deal sales / applicable sales",
+    "numerator": 859058.74,
+    "denominator": 1298570.3
+  },
+  {
+    "metric": "annual_At Risk",
+    "value": 193,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "annual_Champions",
+    "value": 549,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "annual_Hibernating",
+    "value": 434,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "annual_Loyal",
+    "value": 304,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "annual_Other",
+    "value": 447,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "annual_Potential Loyalists",
+    "value": 374,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "annual_Recent",
+    "value": 168,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "05 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null
+  },
+  {
+    "metric": "Q4_At Risk",
+    "value": 0.9717514124293786,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 172,
+    "denominator": 177
+  },
+  {
+    "metric": "Q4_Champions",
+    "value": 0.9966101694915255,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 588,
+    "denominator": 590
+  },
+  {
+    "metric": "Q4_Hibernating",
+    "value": 0.7678571428571429,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 344,
+    "denominator": 448
+  },
+  {
+    "metric": "Q4_Loyal",
+    "value": 0.9924812030075187,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 264,
+    "denominator": 266
+  },
+  {
+    "metric": "Q4_Other",
+    "value": 0.9571106094808126,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 424,
+    "denominator": 443
+  },
+  {
+    "metric": "Q4_Potential Loyalists",
+    "value": 0.9880239520958084,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 330,
+    "denominator": 334
+  },
+  {
+    "metric": "Q4_Recent",
+    "value": 0.973404255319149,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "05 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 183,
+    "denominator": 188
+  },
+  {
+    "metric": "campaign_1",
+    "value": 0.07692307692307693,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-03 to 2017-04-09 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 1,
+    "denominator": 13
+  },
+  {
+    "metric": "campaign_10",
+    "value": 0.08130081300813008,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-06-28 to 2017-07-30 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 10,
+    "denominator": 123
+  },
+  {
+    "metric": "campaign_11",
+    "value": 0.028037383177570093,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-07-12 to 2017-08-27 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 6,
+    "denominator": 214
+  },
+  {
+    "metric": "campaign_12",
+    "value": 0.06470588235294118,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-07-12 to 2017-08-13 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 11,
+    "denominator": 170
+  },
+  {
+    "metric": "campaign_13",
+    "value": 0.18198700092850512,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-08-08 to 2017-09-24 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 196,
+    "denominator": 1077
+  },
+  {
+    "metric": "campaign_14",
+    "value": 0.08035714285714286,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-09-04 to 2017-11-08 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 18,
+    "denominator": 224
+  },
+  {
+    "metric": "campaign_15",
+    "value": 0.11764705882352941,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-09-20 to 2018-02-28 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 17
+  },
+  {
+    "metric": "campaign_16",
+    "value": 0.10106382978723404,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-10-04 to 2017-11-05 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 19,
+    "denominator": 188
+  },
+  {
+    "metric": "campaign_17",
+    "value": 0.0891089108910891,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-10-18 to 2017-11-19 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 18,
+    "denominator": 202
+  },
+  {
+    "metric": "campaign_18",
+    "value": 0.18887908208296558,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-10-30 to 2017-12-24 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 214,
+    "denominator": 1133
+  },
+  {
+    "metric": "campaign_19",
+    "value": 0.11538461538461539,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-11-15 to 2017-12-17 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 15,
+    "denominator": 130
+  },
+  {
+    "metric": "campaign_2",
+    "value": 0.041666666666666664,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-08 to 2017-04-09 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 48
+  },
+  {
+    "metric": "campaign_20",
+    "value": 0.045081967213114756,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-11-27 to 2018-02-05 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 11,
+    "denominator": 244
+  },
+  {
+    "metric": "campaign_21",
+    "value": 0.03076923076923077,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-12-06 to 2018-01-07 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 65
+  },
+  {
+    "metric": "campaign_22",
+    "value": 0.05434782608695652,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-12-06 to 2018-01-07 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 15,
+    "denominator": 276
+  },
+  {
+    "metric": "campaign_23",
+    "value": 0.01639344262295082,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-12-28 to 2018-02-04 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 3,
+    "denominator": 183
+  },
+  {
+    "metric": "campaign_24",
+    "value": 0.0,
+    "source": "sql/06_campaigns.sql",
+    "period": "2016-11-14 to 2017-01-16 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 0,
+    "denominator": 12
+  },
+  {
+    "metric": "campaign_25",
+    "value": 0.058823529411764705,
+    "source": "sql/06_campaigns.sql",
+    "period": "2016-12-06 to 2017-02-05 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 1,
+    "denominator": 17
+  },
+  {
+    "metric": "campaign_26",
+    "value": 0.1016949152542373,
+    "source": "sql/06_campaigns.sql",
+    "period": "2016-12-28 to 2017-02-19 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 12,
+    "denominator": 118
+  },
+  {
+    "metric": "campaign_27",
+    "value": 0.0997229916897507,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-02-08 to 2017-03-26 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 36,
+    "denominator": 361
+  },
+  {
+    "metric": "campaign_3",
+    "value": 0.16666666666666666,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-13 to 2017-05-08 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 12
+  },
+  {
+    "metric": "campaign_4",
+    "value": 0.07407407407407407,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-29 to 2017-04-30 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 6,
+    "denominator": 81
+  },
+  {
+    "metric": "campaign_5",
+    "value": 0.04819277108433735,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-04-03 to 2017-05-07 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 8,
+    "denominator": 166
+  },
+  {
+    "metric": "campaign_6",
+    "value": 0.015384615384615385,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-04-19 to 2017-05-21 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 1,
+    "denominator": 65
+  },
+  {
+    "metric": "campaign_7",
+    "value": 0.025252525252525252,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-04-24 to 2017-05-28 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 5,
+    "denominator": 198
+  },
+  {
+    "metric": "campaign_8",
+    "value": 0.14684014869888476,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-05-08 to 2017-06-25 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 158,
+    "denominator": 1076
+  },
+  {
+    "metric": "campaign_9",
+    "value": 0.11363636363636363,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-05-31 to 2017-07-02 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 20,
+    "denominator": 176
+  },
+  {
+    "metric": "jan_dec",
+    "value": 0.8850226928895613,
+    "source": "sql/05_retention.sql",
+    "period": "2017",
+    "definition": "December active / January first observed",
+    "notebook_section": "06 \u00b7 Build a constant denominator",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "December active / January first observed",
+    "numerator": 1755,
+    "denominator": 1983
+  },
+  {
+    "metric": "type_a",
+    "value": 0.24899328859060402,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017",
+    "definition": "distinct Type A redeemers / distinct Type A reach in complete campaigns",
+    "notebook_section": "07 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct Type A redeemers / distinct Type A reach in complete campaigns",
+    "numerator": 371,
+    "denominator": 1490
+  },
+  {
+    "metric": "launch_champions",
+    "value": 0.16924362724613456,
+    "source": "sql/09_campaign_snapshots.sql",
+    "period": "2017",
+    "definition": "redeeming Champion assignments / Champion assignments at launch",
+    "notebook_section": "07 \u00b7 Could we have identified these households?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "redeeming Champion assignments / Champion assignments at launch",
+    "numerator": 405,
+    "denominator": 2393
+  },
+  {
+    "metric": "placement_coverage",
+    "value": 0.22210879006225384,
+    "source": "sql/07_promotions.sql",
+    "period": "2017",
+    "definition": "unique placement matches / lines",
+    "notebook_section": "07 \u00b7 Selling weeks",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "unique placement matches / lines",
+    "numerator": 326346,
+    "denominator": 1469307
   }
 ]
