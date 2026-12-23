@@ -46,7 +46,7 @@ def enrich(db, metrics):
         "transactions campaigns campaign_descriptions coupons coupon_redemptions"
     )
     placement = "transactions products promotions"
-    sales = "04 · Build the denominator once"
+    sales = "05 · Build the denominator once"
     for item in metrics:
         name = item["metric"]
         if name in ("sales", "trips", "households"):
@@ -92,7 +92,7 @@ def enrich(db, metrics):
             )[0]
             annotate(
                 item,
-                "07 · Could we have identified these households?",
+                "09 · Could we have identified these households?",
                 campaigns,
                 "changed / qualified assignments",
                 *parts,
@@ -105,7 +105,7 @@ def enrich(db, metrics):
                 name,
                 "display coefficient after pair and week demeaning under named restriction",
             )
-            annotate(item, "07 · Selling weeks and sensitivity", placement, formula)
+            annotate(item, "09 · Selling weeks and sensitivity", placement, formula)
     revenue, trips = rows("select sales,trips from kpi")[0]
     add(
         "abv",
@@ -126,7 +126,7 @@ def enrich(db, metrics):
             n / total,
             "sql/03_sales.sql",
             "Minimum share accounting for 80% of sales",
-            "04 · Concentration",
+            "06 · Concentration",
             "transactions",
             "first crossing rank / sold population",
             n,
@@ -141,7 +141,7 @@ def enrich(db, metrics):
                 float(num / den),
                 "sql/03_sales.sql",
                 "Revenue share within panel or loyalty share within brand",
-                "03 · Revenue mix",
+                "04 · Revenue mix",
                 "transactions products",
                 key + " sales / applicable sales",
                 float(num),
@@ -153,7 +153,7 @@ def enrich(db, metrics):
             n,
             "sql/04_customers.sql",
             "December household count",
-            "05 · Assign one label per household",
+            "07 · Assign one label per household",
             "transactions",
             "count by segment",
         )
@@ -165,7 +165,7 @@ def enrich(db, metrics):
             n / total,
             "sql/04_customers.sql",
             "Return among September households",
-            "05 · How many came back?",
+            "07 · How many came back?",
             "transactions",
             "buyers / eligible",
             n,
@@ -180,7 +180,7 @@ def enrich(db, metrics):
             n / total,
             "sql/06_campaigns.sql",
             "Assigned households redeeming in observed campaign dates",
-            "07 · Can every event be attributed?",
+            "09 · Can every event be attributed?",
             campaigns,
             "distinct redeemers / reach",
             n,
@@ -192,7 +192,7 @@ def enrich(db, metrics):
             "jan_dec",
             "select round(rate*base),base from retention where cohort=1 and age_months=11",
             "05_retention",
-            "06 · Build a constant denominator",
+            "08 · Build a constant denominator",
             "transactions",
             "December active / January first observed",
         ),
@@ -200,7 +200,7 @@ def enrich(db, metrics):
             "type_a",
             "select redeemers,reach from by_type where complete and campaign_type='Type A'",
             "06_campaigns",
-            "07 · Can every event be attributed?",
+            "09 · Can every event be attributed?",
             campaigns,
             "distinct Type A redeemers / distinct Type A reach in complete campaigns",
         ),
@@ -208,7 +208,7 @@ def enrich(db, metrics):
             "launch_champions",
             "select sum(redeemers),sum(assigned) from campaign_segments where complete and lookback='90d' and pre_segment='Champions'",
             "09_campaign_snapshots",
-            "07 · Could we have identified these households?",
+            "09 · Could we have identified these households?",
             campaigns,
             "redeeming Champion assignments / Champion assignments at launch",
         ),
@@ -216,7 +216,7 @@ def enrich(db, metrics):
             "placement_coverage",
             "select countif(records=1),count(*) from observed",
             "07_promotions",
-            "07 · Selling weeks",
+            "09 · Selling weeks",
             placement,
             "unique placement matches / lines",
         ),
@@ -232,5 +232,59 @@ def enrich(db, metrics):
             definition,
             n,
             total,
+        )
+    from .revenue_decomposition import periods, paths
+
+    baskets = db.sql(
+        "select dt, household_id as home, revenue*100 as cents from baskets"
+    ).df()
+    month = baskets.dt.dt.to_period("M")
+    panel = periods(baskets, month, month.sort_values().unique().days_in_month)
+    bridge = paths(panel.loc["2017-04"], panel.loc["2017-05"]).mean()
+    for factor, dollars in bridge.items():
+        add(
+            "may_" + factor,
+            float(dollars),
+            "sql/02_model.sql",
+            "April to May accounting contribution in USD",
+            "05 · Which component accounts for May growth?",
+            "transactions",
+            "mean marginal change across six orders",
+            period="2017-04 to 2017-05",
+        )
+    for table in ["transactions", "promotions"]:
+        add(
+            table + "_rows",
+            rows("select count(*) from " + table)[0][0],
+            "sql/01_quality.sql",
+            "Source row count",
+            "01 · Inventory",
+            table,
+            "count(*)",
+        )
+    for item in metrics:
+        key = item["metric"]
+        unit = "fraction"
+        if key.startswith("annual_") or key == "households":
+            unit = "households"
+        elif key in ("sales", "abv") or key.startswith("may_"):
+            unit = "USD"
+        elif key == "trips":
+            unit = "baskets"
+        elif key.endswith("_rows"):
+            unit = "rows"
+        elif "robustness" in item["source"]:
+            unit = "units per selling week"
+        python = "src.lineage.enrich"
+        if key.startswith("may_"):
+            python = "src.revenue_decomposition.paths"
+        elif "src." in item["source"]:
+            python = item["source"].split("→ ")[-1]
+        item.update(
+            metric_id=key,
+            name=key.replace("_", " ").strip().capitalize(),
+            unit=unit,
+            source_sql=item["source"].split()[0],
+            source_python=python,
         )
     return metrics

@@ -194,7 +194,11 @@ Estimate equal-store intention-to-treat differences adjusting for baseline mean 
     for col in ["sales", "trips", "households"]:
         record(
             col,
-            float(query("from kpi")[col].item()),
+            (
+                float(query("from kpi")[col].item())
+                if col == "sales"
+                else int(query("from kpi")[col].item())
+            ),
             "sql/03_sales.sql · kpi",
             "2017-01-01 to 2017-12-31",
             dict(
