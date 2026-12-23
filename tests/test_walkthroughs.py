@@ -101,7 +101,7 @@ def test_clustered_contrast():
 
 def test_saved_walkthroughs():
     books = sorted(Path("notebooks").glob("*.ipynb"))
-    assert len(books) == 8
+    assert len(books) == 10
     for path in books:
         cells = json.loads(path.read_text())["cells"]
         counts = [c["execution_count"] for c in cells if c["cell_type"] == "code"]
