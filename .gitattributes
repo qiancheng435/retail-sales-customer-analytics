@@ -1,1 +1,2 @@
-dashboard/retail_dashboard.html linguist-generated=true
+# The offline Plotly export embeds the runtime. Its source lives in src/visualization.py.
+dashboard/retail_dashboard.html linguist-generated=true -linguist-detectable
