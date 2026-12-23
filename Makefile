@@ -21,3 +21,7 @@ screenshots:
 advanced:
 	python -m src.run_analysis
 	python -m src.advanced
+
+.PHONY: refresh-notebooks
+refresh-notebooks:
+	python -m src.notebooks --refresh
