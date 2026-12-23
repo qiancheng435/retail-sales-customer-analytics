@@ -6,11 +6,30 @@
 
 The 2017 panel covers **2,469 households**, **155,848 baskets**, **1,469,307 purchase lines** and **20,940,529 promotion records**. Retailer revenue totaled **$4,596,039.58**.
 
-- **Separate value from inactivity.** At 20% capacity, past spend captured **50.63%** of revenue over the next 90 days. The longest-absent fifth had **23.11%** inactivity. [Backtest](reports/targeting.md)
-- **Rebuild audiences before launch.** **51.74%** of qualified assignments had a different 90-day pre-campaign label than at year end. [Campaign audit](reports/campaign_targeting.md)
-- **Pilot displays selectively.** The matched difference was **+0.078 units per selling week**. High-volume items influence the estimate. [Robustness checks](reports/promotion_robustness.md)
+- **Separate value from inactivity.** At 20% capacity, past spend captured **50.63%** of revenue over the next 90 days. The longest-absent fifth had **23.11%** inactivity. [Backtest](reports/targeting.md) · [Calculation](notebooks/08_targeting_backtest.ipynb)
+- **Rebuild audiences before launch.** **51.74%** of qualified assignments had a different 90-day pre-campaign label than at year end. [Campaign audit](reports/campaign_targeting.md) · [Calculation](notebooks/07_promotion_analysis.ipynb)
+- **Pilot displays selectively.** The matched difference was **+0.078 units per selling week**. High-volume items influence the estimate. [Robustness checks](reports/promotion_robustness.md) · [Calculation](notebooks/07_promotion_analysis.ipynb)
 
 [![Open Sales Overview in Tableau to explore monthly revenue, categories, brands and loyalty pricing](tableau/screenshots/SalesOverview.png)](https://public.tableau.com/views/Retail_Analytics_17979172058300/SalesOverview?:showVizHome=no&:embed=yes&:tabs=yes&:toolbar=yes)
+
+## Explore the Analysis
+
+Start with **08** for the CRM decision or **04** for the sales reconciliation. Each notebook includes executed Python, intermediate tables and a check against the underlying data.
+
+| Notebook | Business question | Method and implementation | Finding |
+|---|---|---|---|
+| [01 · Data](notebooks/01_data_understanding.ipynb) | What counts as a trip? | [Key and grain checks](sql/01_quality.sql) | 1.47M lines map to 155,848 baskets. |
+| [02 · Cleaning](notebooks/02_data_cleaning.ipynb) | What would an inner join lose? | [Join audits](src/data_validation.py) | Unmapped lines retain $172.57 of sales. |
+| [03 · Exploration](notebooks/03_exploratory_data_analysis.ipynb) | How concentrated is demand? | [Cumulative shares](sql/03_sales.sql) | 1,031 households account for 80% of sales. |
+| [04 · Sales](notebooks/04_sales_performance.ipynb) | Why did May outperform April? | [Basket aggregation and mix](sql/03_sales.sql) | More daily trips offset lower spend per trip. |
+| [05 · RFM](notebooks/05_customer_segmentation.ipynb) | Does At Risk mean unlikely to return? | [Tie-aware scoring](src/rfm.py) | 172 of 177 returned in Q4. |
+| [06 · Retention](notebooks/06_retention_analysis.ipynb) | Who was still shopping in December? | [Cohort denominators](sql/05_retention.sql) | 88.5% of January’s cohort was active. |
+| [07 · Promotions](notebooks/07_promotion_analysis.ipynb) | Does display space warrant a trial? | [Campaign snapshots](sql/09_campaign_snapshots.sql) · [Clustered inference](src/robustness.py) | Matched difference +0.078 units per selling week. |
+| [08 · Targeting](notebooks/08_targeting_backtest.ipynb) | Whom should CRM contact first? | [Historical features](sql/10_cadence.sql) · [Ranking](src/targeting.py) | The top spend list captured 50.63% of future sales. |
+
+## How the Results Were Derived
+
+[Prepare](src/prepare_data.py) converts pinned R files to Parquet. [DuckDB](sql/02_model.sql) preserves transaction lines and constructs baskets. The notebooks reconstruct key calculations before comparing them with production outputs. Follow the [metric lineage](docs/metric_lineage.md) from each decision to its denominator, window and [computed values](reports/metrics.json).
 
 ## Interactive Tableau Dashboards
 
@@ -136,6 +155,8 @@ python -m pip install -r requirements.txt
 make all
 make test
 ```
+
+Run from the repository root. After the initial build, `make notebooks` executes the authored notebooks in fresh kernels without saving changes. Use `make refresh-notebooks` to update saved outputs after editing. Review aggregate outputs before committing.
 
 The first run downloads pinned files. Verified files are reused. Local CSVs live under data/exports. Run `make screenshots` with Google Chrome installed to refresh the offline Plotly previews. The README images are high-resolution renders of the published Tableau views. Run `make advanced` after preparation to refresh SQL, backtests, scenarios and sensitivity analyses. CI runs artificial panels and publication checks. See the [audit](docs/analytical_audit.md) and [results manifest](reports/metrics.json). Full integration tests require the local database.
 
