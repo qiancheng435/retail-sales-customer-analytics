@@ -5,12 +5,14 @@ import pandas as pd
 
 
 def overlap(x, minimum=1):
+    """Keep pairs with at least minimum selling weeks in each arm."""
     counts = x.groupby(["pair", "display"]).week.transform("size")
     both = x.groupby("pair").display.transform("nunique") == 2
     return x[both & (counts.groupby(x.pair).transform("min") >= minimum)]
 
 
 def within(z, groups):
+    """Remove crossed group means from a numeric design by alternating projections."""
     z = z.copy()
     for _ in range(500):
         old = z.copy()
@@ -24,6 +26,7 @@ def within(z, groups):
 
 
 def estimate(x, name, method="fe", controls=False):
+    """Return the display contrast and product/store clustered uncertainty for selling cells."""
     from scipy.stats import t
 
     cells = len(x)
@@ -148,7 +151,7 @@ def run(query, out, save):
 
 SE and limits refer to units per selling week. [Full precision](specifications.csv). Raw weights each measured selling cell once, including stores and products without overlap. Matched gives equal weight to each product–store with both conditions. FE uses one row per selling cell among switchers, removing pair and week means iteratively. Identification depends on residual display variation. These answer different questions.
 
-Weeks 2–53 exclude the opening day. Full weeks also removes week 53 (December 25 missing). Before W47 excludes the late holiday period. Two each requires two weeks per condition. Trim removes products above the 99th percentile of measured volume in the raw comparison. Each restriction retains both exposures per pair. Compare positive-unit FE with price + deal on identical cells. Realized revenue per unit and share of loyalty deal lines may reflect the intervention and purchase mix. Adjusting for them is exploratory.
+Weeks 2–53 exclude the opening day. Full weeks also removes week 53 (check the date audit for gaps). Before W47 excludes the late holiday period. Two each requires two weeks per condition. Trim removes products above the 99th percentile of measured volume in the raw comparison. Each restriction retains both exposures per pair. Compare positive-unit FE with price + deal on identical cells. Realized revenue per unit and share of loyalty deal lines may reflect the intervention and purchase mix. Adjusting for them is exploratory.
 
 Two-way cluster variance adds product and store score sums of squares and subtracts pair intersections, each scaled by G/(G−1). Intervals use t with the smaller cluster count minus one. Week effects absorb common levels, leaving possible time dependence, cross-store shoppers and heterogeneous holiday demand. Restricted samples can be especially imprecise. No correction for multiple exploratory specifications.
 

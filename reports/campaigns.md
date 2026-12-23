@@ -61,8 +61,8 @@ Segment labels use December history for description only. [Pre-launch comparison
 | Other               | True       | 231           | 137     | 7           | 5.11%  | 15            | 2.143       |
 | Potential Loyalists | False      | 101           | 81      | 3           | 3.70%  | 6             | 2           |
 | Hibernating         | True       | 186           | 90      | 3           | 3.33%  | 8             | 2.667       |
-| Other               | False      | 19            | 19      | 0           | 0.00%  | 0             | —           |
 | Hibernating         | False      | 22            | 18      | 0           | 0.00%  | 0             | —           |
+| Other               | False      | 19            | 19      | 0           | 0.00%  | 0             | —           |
 | Recent              | False      | 4             | 4       | 0           | 0.00%  | 0             | —           |
 
 ## Exposure

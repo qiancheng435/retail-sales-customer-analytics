@@ -4,125 +4,1568 @@
     "value": 4596039.58,
     "source": "sql/03_sales.sql \u00b7 kpi",
     "period": "2017-01-01 to 2017-12-31",
-    "definition": "Retailer revenue in USD"
+    "definition": "Retailer revenue in USD",
+    "notebook_section": "05 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "sum(round(sales_value,2))",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "sales",
+    "name": "Sales",
+    "unit": "USD",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
   },
   {
     "metric": "trips",
-    "value": 155848.0,
+    "value": 155848,
     "source": "sql/03_sales.sql \u00b7 kpi",
     "period": "2017-01-01 to 2017-12-31",
-    "definition": "Distinct baskets"
+    "definition": "Distinct baskets",
+    "notebook_section": "05 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count(distinct basket_id)",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "trips",
+    "name": "Trips",
+    "unit": "baskets",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
   },
   {
     "metric": "households",
-    "value": 2469.0,
+    "value": 2469,
     "source": "sql/03_sales.sql \u00b7 kpi",
     "period": "2017-01-01 to 2017-12-31",
-    "definition": "Purchasing households"
+    "definition": "Purchasing households",
+    "notebook_section": "05 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count(distinct household_id)",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "households",
+    "name": "Households",
+    "unit": "households",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
   },
   {
     "metric": "Value_Monetary_capture",
     "value": 0.5062804692007419,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected revenue / eligible revenue",
+    "numerator": 586696.13,
+    "denominator": 1158836.19,
+    "metric_id": "Value_Monetary_capture",
+    "name": "Value monetary capture",
+    "unit": "fraction",
+    "source_sql": "sql/10_cadence.sql",
+    "source_python": "src.targeting.compare"
   },
   {
     "metric": "Value_RFM_capture",
     "value": 0.46555968363397426,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected revenue / eligible revenue",
+    "numerator": 539507.41,
+    "denominator": 1158836.19,
+    "metric_id": "Value_RFM_capture",
+    "name": "Value rfm capture",
+    "unit": "fraction",
+    "source_sql": "sql/10_cadence.sql",
+    "source_python": "src.targeting.compare"
   },
   {
     "metric": "Inactive_Recency_precision",
     "value": 0.2310838445807771,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected nonbuyers / selected",
+    "numerator": 113,
+    "denominator": 489,
+    "metric_id": "Inactive_Recency_precision",
+    "name": "Inactive recency precision",
+    "unit": "fraction",
+    "source_sql": "sql/10_cadence.sql",
+    "source_python": "src.targeting.compare"
   },
   {
     "metric": "Inactive_Cadence_precision",
     "value": 0.21063394683026584,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected nonbuyers / selected",
+    "numerator": 103,
+    "denominator": 489,
+    "metric_id": "Inactive_Cadence_precision",
+    "name": "Inactive cadence precision",
+    "unit": "fraction",
+    "source_sql": "sql/10_cadence.sql",
+    "source_python": "src.targeting.compare"
   },
   {
     "metric": "Inactive_RFM_precision",
     "value": 0.2167689161554192,
     "source": "sql/10_cadence.sql \u00b7 backtest \u2192 src.targeting.compare",
     "period": "2017-10-01 to 2017-12-29",
-    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected."
+    "definition": "September 30 top fifth by rule. Capture is share of revenue and precision is share inactive among selected.",
+    "notebook_section": "08 \u00b7 Compare like with like",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "selected nonbuyers / selected",
+    "numerator": 106,
+    "denominator": 489,
+    "metric_id": "Inactive_RFM_precision",
+    "name": "Inactive rfm precision",
+    "unit": "fraction",
+    "source_sql": "sql/10_cadence.sql",
+    "source_python": "src.targeting.compare"
   },
   {
     "metric": "reclassification",
     "value": 0.5174252523328889,
     "source": "sql/09_campaign_snapshots.sql \u00b7 campaign_windows",
     "period": "2017 calendar-contained campaigns",
-    "definition": "Label differs from annual among eligible 90-day assignments"
+    "definition": "Label differs from annual among eligible 90-day assignments",
+    "notebook_section": "09 \u00b7 Could we have identified these households?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "changed / qualified assignments",
+    "numerator": 2717,
+    "denominator": 5251,
+    "metric_id": "reclassification",
+    "name": "Reclassification",
+    "unit": "fraction",
+    "source_sql": "sql/09_campaign_snapshots.sql",
+    "source_python": "src.lineage.enrich"
   },
   {
     "metric": "Raw",
     "value": 0.07370165587035077,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "difference of pooled selling-week means",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Raw",
+    "name": "Raw",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Matched",
     "value": 0.07826410310492544,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "mean of within-pair differences",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Matched",
+    "name": "Matched",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Pair + week FE",
     "value": 0.08631438751023043,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Pair + week FE",
+    "name": "Pair + week fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Positive FE",
     "value": 0.0863957097672114,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Positive FE",
+    "name": "Positive fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Price + deal FE",
     "value": 0.06013324646700493,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Price + deal FE",
+    "name": "Price + deal fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Two each FE",
     "value": 0.146178798911265,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Two each FE",
+    "name": "Two each fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Full weeks FE",
     "value": 0.08658618436685074,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201352",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Full weeks FE",
+    "name": "Full weeks fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Before W47 FE",
     "value": 0.07626034742745522,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201346",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Before W47 FE",
+    "name": "Before w47 fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
   },
   {
     "metric": "Trim volume FE",
     "value": 0.04761800563765996,
     "source": "sql/07_promotions.sql \u00b7 observed \u2192 src.robustness.estimate",
     "period": "2017 weeks 2\u201353",
-    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval."
+    "definition": "Display plus mailer minus mailer units per selling week. See specifications.csv for sample and interval.",
+    "notebook_section": "09 \u00b7 Selling weeks and sensitivity",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "display coefficient after pair and week demeaning under named restriction",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "Trim volume FE",
+    "name": "Trim volume fe",
+    "unit": "units per selling week",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.robustness.estimate"
+  },
+  {
+    "metric": "abv",
+    "value": 29.49052653867871,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Dollars per basket",
+    "notebook_section": "05 \u00b7 Build the denominator once",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "revenue / trips",
+    "numerator": 4596039.58,
+    "denominator": 155848,
+    "metric_id": "abv",
+    "name": "Abv",
+    "unit": "USD",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Households_80",
+    "value": 0.4175779667881733,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Minimum share accounting for 80% of sales",
+    "notebook_section": "06 \u00b7 Concentration",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "first crossing rank / sold population",
+    "numerator": 1031,
+    "denominator": 2469,
+    "metric_id": "Households_80",
+    "name": "Households 80",
+    "unit": "fraction",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Products_80",
+    "value": 0.1591031835233327,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Minimum share accounting for 80% of sales",
+    "notebook_section": "06 \u00b7 Concentration",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "first crossing rank / sold population",
+    "numerator": 10900,
+    "denominator": 68509,
+    "metric_id": "Products_80",
+    "name": "Products 80",
+    "unit": "fraction",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "National_sales",
+    "value": 0.717421304278672,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "04 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "sales sales / applicable sales",
+    "numerator": 3297296.71,
+    "denominator": 4596039.58,
+    "metric_id": "National_sales",
+    "name": "National sales",
+    "unit": "fraction",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "National_deal",
+    "value": 0.4463002481811835,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "04 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "deal sales / applicable sales",
+    "numerator": 1471584.34,
+    "denominator": 3297296.71,
+    "metric_id": "National_deal",
+    "name": "National deal",
+    "unit": "fraction",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Private_sales",
+    "value": 0.28254114817697024,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "04 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "sales sales / applicable sales",
+    "numerator": 1298570.3,
+    "denominator": 4596039.58,
+    "metric_id": "Private_sales",
+    "name": "Private sales",
+    "unit": "fraction",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Private_deal",
+    "value": 0.6615419588758499,
+    "source": "sql/03_sales.sql",
+    "period": "2017",
+    "definition": "Revenue share within panel or loyalty share within brand",
+    "notebook_section": "04 \u00b7 Revenue mix",
+    "source_datasets": [
+      "transactions",
+      "products"
+    ],
+    "formula": "deal sales / applicable sales",
+    "numerator": 859058.74,
+    "denominator": 1298570.3,
+    "metric_id": "Private_deal",
+    "name": "Private deal",
+    "unit": "fraction",
+    "source_sql": "sql/03_sales.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_At Risk",
+    "value": 193,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_At Risk",
+    "name": "Annual at risk",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_Champions",
+    "value": 549,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_Champions",
+    "name": "Annual champions",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_Hibernating",
+    "value": 434,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_Hibernating",
+    "name": "Annual hibernating",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_Loyal",
+    "value": 304,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_Loyal",
+    "name": "Annual loyal",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_Other",
+    "value": 447,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_Other",
+    "name": "Annual other",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_Potential Loyalists",
+    "value": 374,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_Potential Loyalists",
+    "name": "Annual potential loyalists",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "annual_Recent",
+    "value": 168,
+    "source": "sql/04_customers.sql",
+    "period": "2017",
+    "definition": "December household count",
+    "notebook_section": "07 \u00b7 Assign one label per household",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count by segment",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "annual_Recent",
+    "name": "Annual recent",
+    "unit": "households",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_At Risk",
+    "value": 0.9717514124293786,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 172,
+    "denominator": 177,
+    "metric_id": "Q4_At Risk",
+    "name": "Q4 at risk",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_Champions",
+    "value": 0.9966101694915255,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 588,
+    "denominator": 590,
+    "metric_id": "Q4_Champions",
+    "name": "Q4 champions",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_Hibernating",
+    "value": 0.7678571428571429,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 344,
+    "denominator": 448,
+    "metric_id": "Q4_Hibernating",
+    "name": "Q4 hibernating",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_Loyal",
+    "value": 0.9924812030075187,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 264,
+    "denominator": 266,
+    "metric_id": "Q4_Loyal",
+    "name": "Q4 loyal",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_Other",
+    "value": 0.9571106094808126,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 424,
+    "denominator": 443,
+    "metric_id": "Q4_Other",
+    "name": "Q4 other",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_Potential Loyalists",
+    "value": 0.9880239520958084,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 330,
+    "denominator": 334,
+    "metric_id": "Q4_Potential Loyalists",
+    "name": "Q4 potential loyalists",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "Q4_Recent",
+    "value": 0.973404255319149,
+    "source": "sql/04_customers.sql",
+    "period": "2017-10-01 to 2017-12-31",
+    "definition": "Return among September households",
+    "notebook_section": "07 \u00b7 How many came back?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "buyers / eligible",
+    "numerator": 183,
+    "denominator": 188,
+    "metric_id": "Q4_Recent",
+    "name": "Q4 recent",
+    "unit": "fraction",
+    "source_sql": "sql/04_customers.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_1",
+    "value": 0.07692307692307693,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-03 to 2017-04-09 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 1,
+    "denominator": 13,
+    "metric_id": "campaign_1",
+    "name": "Campaign 1",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_10",
+    "value": 0.08130081300813008,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-06-28 to 2017-07-30 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 10,
+    "denominator": 123,
+    "metric_id": "campaign_10",
+    "name": "Campaign 10",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_11",
+    "value": 0.028037383177570093,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-07-12 to 2017-08-27 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 6,
+    "denominator": 214,
+    "metric_id": "campaign_11",
+    "name": "Campaign 11",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_12",
+    "value": 0.06470588235294118,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-07-12 to 2017-08-13 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 11,
+    "denominator": 170,
+    "metric_id": "campaign_12",
+    "name": "Campaign 12",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_13",
+    "value": 0.18198700092850512,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-08-08 to 2017-09-24 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 196,
+    "denominator": 1077,
+    "metric_id": "campaign_13",
+    "name": "Campaign 13",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_14",
+    "value": 0.08035714285714286,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-09-04 to 2017-11-08 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 18,
+    "denominator": 224,
+    "metric_id": "campaign_14",
+    "name": "Campaign 14",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_15",
+    "value": 0.11764705882352941,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-09-20 to 2018-02-28 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 17,
+    "metric_id": "campaign_15",
+    "name": "Campaign 15",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_16",
+    "value": 0.10106382978723404,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-10-04 to 2017-11-05 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 19,
+    "denominator": 188,
+    "metric_id": "campaign_16",
+    "name": "Campaign 16",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_17",
+    "value": 0.0891089108910891,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-10-18 to 2017-11-19 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 18,
+    "denominator": 202,
+    "metric_id": "campaign_17",
+    "name": "Campaign 17",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_18",
+    "value": 0.18887908208296558,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-10-30 to 2017-12-24 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 214,
+    "denominator": 1133,
+    "metric_id": "campaign_18",
+    "name": "Campaign 18",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_19",
+    "value": 0.11538461538461539,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-11-15 to 2017-12-17 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 15,
+    "denominator": 130,
+    "metric_id": "campaign_19",
+    "name": "Campaign 19",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_2",
+    "value": 0.041666666666666664,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-08 to 2017-04-09 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 48,
+    "metric_id": "campaign_2",
+    "name": "Campaign 2",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_20",
+    "value": 0.045081967213114756,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-11-27 to 2018-02-05 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 11,
+    "denominator": 244,
+    "metric_id": "campaign_20",
+    "name": "Campaign 20",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_21",
+    "value": 0.03076923076923077,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-12-06 to 2018-01-07 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 65,
+    "metric_id": "campaign_21",
+    "name": "Campaign 21",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_22",
+    "value": 0.05434782608695652,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-12-06 to 2018-01-07 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 15,
+    "denominator": 276,
+    "metric_id": "campaign_22",
+    "name": "Campaign 22",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_23",
+    "value": 0.01639344262295082,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-12-28 to 2018-02-04 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 3,
+    "denominator": 183,
+    "metric_id": "campaign_23",
+    "name": "Campaign 23",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_24",
+    "value": 0.0,
+    "source": "sql/06_campaigns.sql",
+    "period": "2016-11-14 to 2017-01-16 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 0,
+    "denominator": 12,
+    "metric_id": "campaign_24",
+    "name": "Campaign 24",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_25",
+    "value": 0.058823529411764705,
+    "source": "sql/06_campaigns.sql",
+    "period": "2016-12-06 to 2017-02-05 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 1,
+    "denominator": 17,
+    "metric_id": "campaign_25",
+    "name": "Campaign 25",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_26",
+    "value": 0.1016949152542373,
+    "source": "sql/06_campaigns.sql",
+    "period": "2016-12-28 to 2017-02-19 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 12,
+    "denominator": 118,
+    "metric_id": "campaign_26",
+    "name": "Campaign 26",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_27",
+    "value": 0.0997229916897507,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-02-08 to 2017-03-26 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 36,
+    "denominator": 361,
+    "metric_id": "campaign_27",
+    "name": "Campaign 27",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_3",
+    "value": 0.16666666666666666,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-13 to 2017-05-08 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 2,
+    "denominator": 12,
+    "metric_id": "campaign_3",
+    "name": "Campaign 3",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_4",
+    "value": 0.07407407407407407,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-03-29 to 2017-04-30 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 6,
+    "denominator": 81,
+    "metric_id": "campaign_4",
+    "name": "Campaign 4",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_5",
+    "value": 0.04819277108433735,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-04-03 to 2017-05-07 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 8,
+    "denominator": 166,
+    "metric_id": "campaign_5",
+    "name": "Campaign 5",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_6",
+    "value": 0.015384615384615385,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-04-19 to 2017-05-21 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 1,
+    "denominator": 65,
+    "metric_id": "campaign_6",
+    "name": "Campaign 6",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_7",
+    "value": 0.025252525252525252,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-04-24 to 2017-05-28 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 5,
+    "denominator": 198,
+    "metric_id": "campaign_7",
+    "name": "Campaign 7",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_8",
+    "value": 0.14684014869888476,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-05-08 to 2017-06-25 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 158,
+    "denominator": 1076,
+    "metric_id": "campaign_8",
+    "name": "Campaign 8",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "campaign_9",
+    "value": 0.11363636363636363,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017-05-31 to 2017-07-02 intersect 2017",
+    "definition": "Assigned households redeeming in observed campaign dates",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct redeemers / reach",
+    "numerator": 20,
+    "denominator": 176,
+    "metric_id": "campaign_9",
+    "name": "Campaign 9",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "jan_dec",
+    "value": 0.8850226928895613,
+    "source": "sql/05_retention.sql",
+    "period": "2017",
+    "definition": "December active / January first observed",
+    "notebook_section": "08 \u00b7 Build a constant denominator",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "December active / January first observed",
+    "numerator": 1755,
+    "denominator": 1983,
+    "metric_id": "jan_dec",
+    "name": "Jan dec",
+    "unit": "fraction",
+    "source_sql": "sql/05_retention.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "type_a",
+    "value": 0.24899328859060402,
+    "source": "sql/06_campaigns.sql",
+    "period": "2017",
+    "definition": "distinct Type A redeemers / distinct Type A reach in complete campaigns",
+    "notebook_section": "09 \u00b7 Can every event be attributed?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "distinct Type A redeemers / distinct Type A reach in complete campaigns",
+    "numerator": 371,
+    "denominator": 1490,
+    "metric_id": "type_a",
+    "name": "Type a",
+    "unit": "fraction",
+    "source_sql": "sql/06_campaigns.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "launch_champions",
+    "value": 0.16924362724613456,
+    "source": "sql/09_campaign_snapshots.sql",
+    "period": "2017",
+    "definition": "redeeming Champion assignments / Champion assignments at launch",
+    "notebook_section": "09 \u00b7 Could we have identified these households?",
+    "source_datasets": [
+      "transactions",
+      "campaigns",
+      "campaign_descriptions",
+      "coupons",
+      "coupon_redemptions"
+    ],
+    "formula": "redeeming Champion assignments / Champion assignments at launch",
+    "numerator": 405,
+    "denominator": 2393,
+    "metric_id": "launch_champions",
+    "name": "Launch champions",
+    "unit": "fraction",
+    "source_sql": "sql/09_campaign_snapshots.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "placement_coverage",
+    "value": 0.22210879006225384,
+    "source": "sql/07_promotions.sql",
+    "period": "2017",
+    "definition": "unique placement matches / lines",
+    "notebook_section": "09 \u00b7 Selling weeks",
+    "source_datasets": [
+      "transactions",
+      "products",
+      "promotions"
+    ],
+    "formula": "unique placement matches / lines",
+    "numerator": 326346,
+    "denominator": 1469307,
+    "metric_id": "placement_coverage",
+    "name": "Placement coverage",
+    "unit": "fraction",
+    "source_sql": "sql/07_promotions.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "may_households",
+    "value": 12904.222720180696,
+    "source": "sql/02_model.sql",
+    "period": "2017-04 to 2017-05",
+    "definition": "April to May accounting contribution in USD",
+    "notebook_section": "05 \u00b7 Which component accounts for May growth?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "mean marginal change across six orders",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "may_households",
+    "name": "May households",
+    "unit": "USD",
+    "source_sql": "sql/02_model.sql",
+    "source_python": "src.revenue_decomposition.paths"
+  },
+  {
+    "metric": "may_frequency",
+    "value": 15971.825993589999,
+    "source": "sql/02_model.sql",
+    "period": "2017-04 to 2017-05",
+    "definition": "April to May accounting contribution in USD",
+    "notebook_section": "05 \u00b7 Which component accounts for May growth?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "mean marginal change across six orders",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "may_frequency",
+    "name": "May frequency",
+    "unit": "USD",
+    "source_sql": "sql/02_model.sql",
+    "source_python": "src.revenue_decomposition.paths"
+  },
+  {
+    "metric": "may_ticket",
+    "value": -501.1987137707183,
+    "source": "sql/02_model.sql",
+    "period": "2017-04 to 2017-05",
+    "definition": "April to May accounting contribution in USD",
+    "notebook_section": "05 \u00b7 Which component accounts for May growth?",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "mean marginal change across six orders",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "may_ticket",
+    "name": "May ticket",
+    "unit": "USD",
+    "source_sql": "sql/02_model.sql",
+    "source_python": "src.revenue_decomposition.paths"
+  },
+  {
+    "metric": "transactions_rows",
+    "value": 1469307,
+    "source": "sql/01_quality.sql",
+    "period": "2017",
+    "definition": "Source row count",
+    "notebook_section": "01 \u00b7 Inventory",
+    "source_datasets": [
+      "transactions"
+    ],
+    "formula": "count(*)",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "transactions_rows",
+    "name": "Transactions rows",
+    "unit": "rows",
+    "source_sql": "sql/01_quality.sql",
+    "source_python": "src.lineage.enrich"
+  },
+  {
+    "metric": "promotions_rows",
+    "value": 20940529,
+    "source": "sql/01_quality.sql",
+    "period": "2017",
+    "definition": "Source row count",
+    "notebook_section": "01 \u00b7 Inventory",
+    "source_datasets": [
+      "promotions"
+    ],
+    "formula": "count(*)",
+    "numerator": null,
+    "denominator": null,
+    "metric_id": "promotions_rows",
+    "name": "Promotions rows",
+    "unit": "rows",
+    "source_sql": "sql/01_quality.sql",
+    "source_python": "src.lineage.enrich"
   }
 ]

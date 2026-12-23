@@ -2,7 +2,7 @@
 
 Dollar amounts are USD. Selected rankings show up to 20 rows.
 
-Growth compares May with April in the category table. December change versus November is a raw dollar difference with December 25 missing. Basket quantiles are P10 / P50 / P90 / P99.
+Growth compares May with April in the category table. December change versus November is a raw dollar difference with missing dates flagged in the audit (December 25). Basket quantiles are P10 / P50 / P90 / P99.
 
 ## KPIs
 
